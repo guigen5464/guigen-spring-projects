@@ -23,15 +23,16 @@ import java.util.Date;
 public class ExampleAbc {
     @MapperId
     private String id;
-    @MapperInclude
+//    @MapperInclude
     private String name;
     /**
      * 创建者id
      */
-    @MapperInclude
+//    @MapperInclude
     private Long creatorId;
     @MapperInclude
     private Date createTime;
+    @MapperInclude
     private Date updateTime;
 
 }

@@ -1,4 +1,4 @@
-package work.guigen.projects.util.mapper;
+package work.guigen.projects.util.mapper.bak;
 
 import com.thoughtworks.xstream.XStream;
 import lombok.AllArgsConstructor;
@@ -6,6 +6,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
+import work.guigen.projects.util.mapper.FieldResult;
+import work.guigen.projects.util.mapper.IdResult;
+import work.guigen.projects.util.mapper.ResultMap;
 import work.guigen.util.CaseUtils;
 
 import java.lang.reflect.Field;
@@ -16,7 +19,7 @@ import java.util.Map;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ResultMapBuilder {
+public class ResultMapBuilderBak {
 
     private Class<?> clazz;
     /**
