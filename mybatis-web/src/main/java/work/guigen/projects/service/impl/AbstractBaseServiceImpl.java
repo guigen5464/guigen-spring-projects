@@ -1,8 +1,8 @@
-package work.guigen.service.impl;
+package work.guigen.projects.service.impl;
 
 import org.springframework.stereotype.Service;
-import work.guigen.dao.BaseDao;
-import work.guigen.service.BaseService;
+import work.guigen.projects.dao.BaseDao;
+import work.guigen.projects.service.BaseService;
 
 import java.io.Serializable;
 import java.util.List;

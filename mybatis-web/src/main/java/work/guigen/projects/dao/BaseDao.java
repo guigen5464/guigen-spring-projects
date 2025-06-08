@@ -1,4 +1,4 @@
-package work.guigen.dao;
+package work.guigen.projects.dao;
 
 import org.apache.ibatis.annotations.Param;
 

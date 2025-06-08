@@ -1,4 +1,4 @@
-package work.guigen.service;
+package work.guigen.projects.service;
 
 import java.io.Serializable;
 import java.util.List;

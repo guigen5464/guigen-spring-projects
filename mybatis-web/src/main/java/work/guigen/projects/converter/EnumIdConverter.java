@@ -1,7 +1,7 @@
-package work.guigen.converter;
+package work.guigen.projects.converter;
 
 
-import work.guigen.enumeration.BaseEnum;
+import work.guigen.projects.enumeration.BaseEnum;
 
 /**
  * id和enum之间互相转换。

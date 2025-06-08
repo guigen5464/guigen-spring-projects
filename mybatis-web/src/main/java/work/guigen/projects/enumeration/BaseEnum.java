@@ -1,4 +1,4 @@
-package work.guigen.enumeration;
+package work.guigen.projects.enumeration;
 
 /**
  * 枚举的基础类。
