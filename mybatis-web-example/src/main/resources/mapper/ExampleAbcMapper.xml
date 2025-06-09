@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="work.guigen.projects.devops.dao.AppUserDao">
+<mapper namespace="work.guigen.projects.dao.ExampleAbcDao">
 
     <resultMap id="userResultMap" type="work.guigen.projects.entity.ExampleAbc">
         <id column="id" property="id"/>
