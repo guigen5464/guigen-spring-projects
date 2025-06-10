@@ -1,8 +1,9 @@
-package work.guigen.projects.util;
+package work.guigen.projects.util.builder;
 
 import com.thoughtworks.xstream.XStream;
 import org.junit.jupiter.api.Test;
 import work.guigen.projects.entity.ExampleAbc;
+import work.guigen.projects.util.builder.MapperBuilder;
 import work.guigen.projects.util.mapper.Mapper;
 
 import java.util.Arrays;

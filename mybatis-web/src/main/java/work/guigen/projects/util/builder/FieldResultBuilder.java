@@ -1,4 +1,4 @@
-package work.guigen.projects.util;
+package work.guigen.projects.util.builder;
 
 import work.guigen.projects.util.mapper.FieldResult;
 import work.guigen.util.CaseUtils;

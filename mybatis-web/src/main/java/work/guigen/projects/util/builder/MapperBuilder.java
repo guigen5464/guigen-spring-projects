@@ -1,8 +1,9 @@
-package work.guigen.projects.util;
+package work.guigen.projects.util.builder;
 
 import lombok.Getter;
 import lombok.Setter;
 import work.guigen.projects.util.mapper.Mapper;
+import work.guigen.util.CaseUtils;
 
 import java.util.Arrays;
 

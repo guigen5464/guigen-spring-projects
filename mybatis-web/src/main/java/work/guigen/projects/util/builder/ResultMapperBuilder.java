@@ -1,11 +1,11 @@
-package work.guigen.projects.util;
+package work.guigen.projects.util.builder;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.lang3.StringUtils;
 import work.guigen.projects.annotation.MapperExclude;
 import work.guigen.projects.annotation.MapperId;
 import work.guigen.projects.annotation.MapperInclude;
+import work.guigen.projects.util.helper.ResultMapHelper;
 import work.guigen.projects.util.mapper.IdResult;
 import work.guigen.projects.util.mapper.ResultMap;
 import work.guigen.util.CaseUtils;
@@ -23,6 +23,9 @@ public class ResultMapperBuilder {
     @Getter
     @Setter
     private FieldResultBuilder fieldResultBuilder = new FieldResultBuilder();
+    @Getter
+    @Setter
+    private ResultMapHelper resultMapHelper = new ResultMapHelper();
 
     /**
      * 根据clazz构造resultMap
@@ -34,7 +37,7 @@ public class ResultMapperBuilder {
         ResultMap resultMap = new ResultMap();
         resultMap.setFieldResults(new ArrayList<>());
         // 设置resultMap名字
-        resultMap.setId(getResultMapName(clazz));
+        resultMap.setId(resultMapHelper.getResultMapName(clazz));
         // 设置type
         resultMap.setType(clazz.getName());
         // 校验实体类
@@ -58,13 +61,6 @@ public class ResultMapperBuilder {
         if (fields.size() > 1) {
             throw new IllegalArgumentException("类" + clazz.getName() + "包含多个isId为true的注解。同一个类中只能包含一个isId为true的注解");
         }
-    }
-
-    /**
-     * 根据clazz获取resultMap名字
-     */
-    public String getResultMapName(Class<?> clazz) {
-        return StringUtils.uncapitalize(clazz.getSimpleName()) + "ResultMap";
     }
 
     /**

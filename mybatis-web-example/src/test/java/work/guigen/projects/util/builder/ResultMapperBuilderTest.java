@@ -1,4 +1,4 @@
-package work.guigen.projects.util;
+package work.guigen.projects.util.builder;
 
 import com.thoughtworks.xstream.XStream;
 import org.apache.commons.lang3.StringUtils;
@@ -13,6 +13,10 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * xstream
+ * <a href="https://x-stream.github.io/alias-tutorial.html">...</a>
+ */
 public class ResultMapperBuilderTest {
 
     @Test
