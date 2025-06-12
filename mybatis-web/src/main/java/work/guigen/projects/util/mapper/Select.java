@@ -3,7 +3,6 @@ package work.guigen.projects.util.mapper;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 import com.thoughtworks.xstream.annotations.XStreamConverter;
-import com.thoughtworks.xstream.converters.extended.ToAttributedValueConverter;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,7 +13,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @XStreamAlias("select")
-@XStreamConverter(value = ToAttributedValueConverter.class, strings = {"content"})
+//@XStreamConverter(value = SimpleRawConverter.class, strings = {"content"})
+//@XStreamConverter(value = SimpleRawConverter.class)
 public class Select {
     @XStreamAsAttribute
     private String id;

@@ -1,6 +1,7 @@
 package work.guigen.projects.util.helper;
 
 
+import work.guigen.projects.configuration.MapperSql;
 import work.guigen.util.CaseUtils;
 
 /**
@@ -22,6 +23,19 @@ public class MapperHelper {
      */
     public String getTableNameByEntity(Class<?> clazz) {
         return CaseUtils.camelToSnake(clazz.getSimpleName());
+    }
+
+    /**
+     * 反序列化sql语句，转化成对象，主要是为了允许用户给的sql语句可以包含 &lt;where&gt;
+     * 和 &lt;set&gt;。这样用户可以直接拷贝mapper文件内的代码。方便了调试、修改和迁移的过程
+     *
+     * @param sql mapper文件中的sql语句
+     * @return 反序列后的对象
+     */
+    public MapperSql deserializeSql(String sql) {
+//        String actionSql =
+//        return XStreamHelper.getDefaultXStream().fromXML(sql);
+        return null;
     }
 
     /**

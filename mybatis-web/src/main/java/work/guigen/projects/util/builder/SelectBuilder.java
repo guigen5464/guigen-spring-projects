@@ -35,6 +35,23 @@ public class SelectBuilder {
                         .replace(mapperConfiguration().selectSqlProperties().getFindSql()));
     }
 
+    public Select buildGetOne(String resultMap, String tableName) {
+        return build("find", resultMap, buildGetOneSql(tableName));
+    }
+
+    /**
+     * 生成默认的 find sql语句。 可以自己进行覆写
+     *
+     * @return 默认的find的sql语句
+     */
+    public String buildGetOneSql(String tableName) {
+        // 美化打印
+        return new SqlHelper().prettyPrintSql(
+                // 获取原始sql，填充表名等字段
+                new StringSubstitutor(Map.of("tableName", tableName))
+                        .replace(mapperConfiguration().selectSqlProperties().getGetOneSql()));
+    }
+
     /**
      * 后续有可能改成注入的方式
      */

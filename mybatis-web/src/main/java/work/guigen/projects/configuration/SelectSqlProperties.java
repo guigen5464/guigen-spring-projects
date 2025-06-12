@@ -16,5 +16,7 @@ public class SelectSqlProperties {
             <where>
                 id = #{id}
             </where>""";
+    private MapperSql updateTest = new MapperSql();
+
 
 }
