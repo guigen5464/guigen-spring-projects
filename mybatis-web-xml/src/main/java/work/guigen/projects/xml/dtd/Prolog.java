@@ -18,12 +18,6 @@ import work.guigen.projects.xml.serializer.PrologSerializer;
 @Serializer(serializer = PrologSerializer.class)
 //@AllArgsConstructor
 public class Prolog {
-    private String version;
-    private String encoding;
-
-    public Prolog(String version, String encoding) {
-        this.version = version;
-        this.encoding = encoding;
-    }
+    private XmlDecl xmlDecl;
 
 }

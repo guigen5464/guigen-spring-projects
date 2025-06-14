@@ -29,9 +29,9 @@ public class SerializerCodeGenerator {
     }
 
     public String appendAttributeTemplate = """
-            if (bean.${getMethodName}() != null) {
+            if (value.${getMethodName}() != null) {
                 builder.append(" ${fieldName}=\\"")
-                    .append(bean.${getMethodName}())
+                    .append(value.${getMethodName}())
                     .append("\\"");
             }""";
 
