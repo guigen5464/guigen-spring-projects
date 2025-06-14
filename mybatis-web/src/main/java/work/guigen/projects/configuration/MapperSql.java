@@ -1,8 +1,6 @@
 package work.guigen.projects.configuration;
 
-import com.thoughtworks.xstream.annotations.XStreamAlias;
-import com.thoughtworks.xstream.annotations.XStreamConverter;
-import com.thoughtworks.xstream.converters.extended.ToAttributedValueConverter;
+
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -11,13 +9,13 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
-@XStreamAlias("mapper")
-@XStreamConverter(value = ToAttributedValueConverter.class, strings = {"actionSql"})
+//@XStreamAlias("mapper")
+//@XStreamConverter(value = ToAttributedValueConverter.class, strings = {"actionSql"})
 public class MapperSql {
     private String actionSql;
-    @XStreamAlias("set")
+//    @XStreamAlias("set")
     private String setSql;
-    @XStreamAlias("where")
+//    @XStreamAlias("where")
     private String whereSql;
 
     public MapperSql(String actionSql, String setSql, String whereSql) {

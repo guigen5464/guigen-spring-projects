@@ -1,6 +1,5 @@
 package work.guigen.projects.util.mapper;
 
-import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,9 +10,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class IdResult {
-    @XStreamAsAttribute
+    //    @XStreamAsAttribute
     private String column;
-    @XStreamAsAttribute
+    //    @XStreamAsAttribute
     private String property;
 
 }

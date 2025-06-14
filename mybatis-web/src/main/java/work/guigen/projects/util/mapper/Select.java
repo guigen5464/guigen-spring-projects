@@ -1,27 +1,29 @@
 package work.guigen.projects.util.mapper;
 
-import com.thoughtworks.xstream.annotations.XStreamAlias;
-import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
-import com.thoughtworks.xstream.annotations.XStreamConverter;
-import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonRootName;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
+import work.guigen.projects.util.serializer.SqlActionSerializer;
 
 @Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@XStreamAlias("select")
+@JsonSerialize(using = SqlActionSerializer.class)
+@JsonRootName("select")
+//@XStreamAlias("select")
 //@XStreamConverter(value = SimpleRawConverter.class, strings = {"content"})
-//@XStreamConverter(value = SimpleRawConverter.class)
-public class Select {
-    @XStreamAsAttribute
-    private String id;
-    @XStreamAsAttribute
-    private String resultMap;
+public class Select implements SqlAction {
+    //    @XStreamAsAttribute
+    @JsonProperty
+    public String id;
+    //    @XStreamAsAttribute
+    @JsonProperty
+    public String resultMap;
     /**
-     * insert的sql语句
+     * sql语句
      */
-    private String content;
+    public String content;
+
+
 }

@@ -1,7 +1,5 @@
 package work.guigen.projects.util.mapper;
 
-import com.thoughtworks.xstream.annotations.XStreamAlias;
-import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,11 +10,11 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@XStreamAlias("mapper")
+//@XStreamAlias("mapper")
 public class Mapper {
-    @XStreamAsAttribute
+    //    @XStreamAsAttribute
     private String namespace;
-    @XStreamAlias("resultMap")
+    //    @XStreamAlias("resultMap")
     private ResultMap resultMap;
 
 }

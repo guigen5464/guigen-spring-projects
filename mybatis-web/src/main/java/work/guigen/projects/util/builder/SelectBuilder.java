@@ -29,7 +29,7 @@ public class SelectBuilder {
      */
     public String buildFindSql(String tableName) {
         // 美化打印
-        return new SqlHelper().prettyPrintSql(
+        return new SqlHelper().addTableBetweenLines(
                 // 获取原始sql，填充表名等字段
                 new StringSubstitutor(Map.of("tableName", tableName))
                         .replace(mapperConfiguration().selectSqlProperties().getFindSql()));
@@ -46,7 +46,7 @@ public class SelectBuilder {
      */
     public String buildGetOneSql(String tableName) {
         // 美化打印
-        return new SqlHelper().prettyPrintSql(
+        return new SqlHelper().addTableBetweenLines(
                 // 获取原始sql，填充表名等字段
                 new StringSubstitutor(Map.of("tableName", tableName))
                         .replace(mapperConfiguration().selectSqlProperties().getGetOneSql()));

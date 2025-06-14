@@ -1,8 +1,5 @@
 package work.guigen.projects.util.mapper;
 
-import com.thoughtworks.xstream.annotations.XStreamAlias;
-import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
-import com.thoughtworks.xstream.annotations.XStreamImplicit;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,16 +11,16 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@XStreamAlias("resultMap")
+//@XStreamAlias("resultMap")
 public class ResultMap {
-    @XStreamAsAttribute
+    //    @XStreamAsAttribute
     private String id;
-    @XStreamAsAttribute
+    //    @XStreamAsAttribute
     private String type;
 
-    @XStreamAlias("id")
+    //    @XStreamAlias("id")
     private IdResult idResult;
-    @XStreamImplicit
+    //    @XStreamImplicit
     private List<FieldResult> fieldResults;
 
 }
