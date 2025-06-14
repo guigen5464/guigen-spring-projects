@@ -39,8 +39,8 @@ public class SelectBuilderTest {
         String xml = xmlMapper.writerWithDefaultPrettyPrinter()
                 .writeValueAsString(
                         Select.builder()
-                                .id("id")
-                                .resultMap("userMap")
+                                .id("find")
+                                .resultMap("userResultMap")
                                 .content(new SqlHelper().addTableBetweenLines(sql))
                                 .build()
                 );

@@ -1,5 +1,6 @@
 package work.guigen.projects.util.mapper;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -9,11 +10,10 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-//@XStreamAlias("result")
 public class FieldResult {
-    //    @XStreamAsAttribute
+    @JacksonXmlProperty(isAttribute = true)
     private String column;
-    //    @XStreamAsAttribute
+    @JacksonXmlProperty(isAttribute = true)
     private String property;
 
 }

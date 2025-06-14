@@ -1,5 +1,9 @@
 package work.guigen.projects.util.mapper;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonRootName;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,16 +15,17 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-//@XStreamAlias("resultMap")
+@JsonRootName("resultMap")
 public class ResultMap {
-    //    @XStreamAsAttribute
+    @JsonProperty("id")
+    @JacksonXmlProperty(isAttribute = true, localName = "id")
     private String id;
-    //    @XStreamAsAttribute
+    @JacksonXmlProperty(isAttribute = true)
     private String type;
-
-    //    @XStreamAlias("id")
+    @JsonProperty("idResult")
+    @JacksonXmlProperty(isAttribute = true, localName = "id2")
     private IdResult idResult;
-    //    @XStreamImplicit
+    @JsonAlias(value = {"result"})
     private List<FieldResult> fieldResults;
 
 }
