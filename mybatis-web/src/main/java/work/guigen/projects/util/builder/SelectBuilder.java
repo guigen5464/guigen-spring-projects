@@ -19,7 +19,9 @@ public class SelectBuilder {
     }
 
     public Select buildFind(String resultMap, String tableName) {
-        return build("find", resultMap, buildFindSql(tableName));
+        return build("find", resultMap,
+                // 美化打印
+                new SqlHelper().addTableBetweenLines(buildFindSql(tableName)));
     }
 
     /**
@@ -28,15 +30,15 @@ public class SelectBuilder {
      * @return 默认的find的sql语句
      */
     public String buildFindSql(String tableName) {
-        // 美化打印
-        return new SqlHelper().addTableBetweenLines(
-                // 获取原始sql，填充表名等字段
-                new StringSubstitutor(Map.of("tableName", tableName))
-                        .replace(mapperConfiguration().selectSqlProperties().getFindSql()));
+        // 获取原始sql，填充表名等字段
+        return new StringSubstitutor(Map.of("tableName", tableName))
+                .replace(mapperConfiguration().selectSqlProperties().getFindSql());
     }
 
     public Select buildGetOne(String resultMap, String tableName) {
-        return build("find", resultMap, buildGetOneSql(tableName));
+        return build("find", resultMap,
+                // 美化打印
+                new SqlHelper().addTableBetweenLines(buildGetOneSql(tableName)));
     }
 
     /**
@@ -45,11 +47,9 @@ public class SelectBuilder {
      * @return 默认的find的sql语句
      */
     public String buildGetOneSql(String tableName) {
-        // 美化打印
-        return new SqlHelper().addTableBetweenLines(
-                // 获取原始sql，填充表名等字段
-                new StringSubstitutor(Map.of("tableName", tableName))
-                        .replace(mapperConfiguration().selectSqlProperties().getGetOneSql()));
+        // 获取原始sql，填充表名等字段
+        return new StringSubstitutor(Map.of("tableName", tableName))
+                .replace(mapperConfiguration().selectSqlProperties().getGetOneSql());
     }
 
     /**

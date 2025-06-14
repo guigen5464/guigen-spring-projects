@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import work.guigen.projects.entity.ExampleAbc;
 import work.guigen.projects.util.helper.MapperHelper;
 import work.guigen.projects.util.helper.ResultMapHelper;
+import work.guigen.projects.util.helper.SqlHelper;
 import work.guigen.projects.util.mapper.Select;
 
 import java.util.HashMap;
@@ -40,7 +41,7 @@ public class SelectBuilderTest {
                         Select.builder()
                                 .id("id")
                                 .resultMap("userMap")
-                                .content(sql)
+                                .content(new SqlHelper().addTableBetweenLines(sql))
                                 .build()
                 );
         System.out.println(xml);
@@ -48,16 +49,16 @@ public class SelectBuilderTest {
     }
 
     @Test
-    public void testBuildGetOne() {
+    public void testBuildGetOne() throws JsonProcessingException {
         Class<?> clazz = ExampleAbc.class;
         String resultMapName = new ResultMapHelper().getResultMapName(clazz);
         String tableName = MapperHelper.getInstance().getTableNameByEntity(clazz);
         Select select = new SelectBuilder().buildGetOne(resultMapName, tableName);
 
-//        XStream xstream = new XStream();
-//        // 自动检测注解
-//        xstream.autodetectAnnotations(true);
-//        System.out.println(xstream.toXML(select));
+        XmlMapper xmlMapper = new XmlMapper();
+        String xml = xmlMapper.writerWithDefaultPrettyPrinter()
+                .writeValueAsString(select);
+        System.out.println(xml);
     }
 
     /**
