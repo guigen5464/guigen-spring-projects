@@ -11,6 +11,7 @@
     <modules>
         <module>mybatis-web</module>
         <module>mybatis-web-example</module>
+        <module>mybatis-web-xml</module>
     </modules>
 
     <properties>
