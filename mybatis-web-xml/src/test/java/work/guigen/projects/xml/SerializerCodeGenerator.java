@@ -11,6 +11,7 @@ import java.util.Map;
  * 用来生成某个类的serializer的部分代码
  */
 public class SerializerCodeGenerator {
+
     public static void main(String[] args) {
         new SerializerCodeGenerator().generateSerializerCode(Prolog.class);
     }

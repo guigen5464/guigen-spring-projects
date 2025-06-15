@@ -1,0 +1,22 @@
+package work.guigen.projects.xml.serializer;
+
+import work.guigen.projects.xml.dtd.DocTypeDecl;
+
+import java.util.List;
+
+public class DocTypeDeclSerializer implements BeanSerializer {
+    @Override
+    public String serialize(Object bean) {
+        checkClass(bean);
+        DocTypeDecl value = (DocTypeDecl) bean;
+        StringBuilder builder = new StringBuilder();
+        
+        return builder.toString();
+    }
+
+    @Override
+    public List<Class<?>> getSupportedClasses() {
+        return List.of(DocTypeDecl.class);
+    }
+
+}
