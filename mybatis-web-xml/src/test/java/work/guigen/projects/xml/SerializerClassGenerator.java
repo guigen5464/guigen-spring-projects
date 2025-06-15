@@ -16,11 +16,11 @@ import java.util.Map;
  */
 public class SerializerClassGenerator {
     public static void main(String[] args) {
-        new SerializerClassGenerator().generateSerializerClass();
+        Class<?> clazz = DocTypeDecl.class;
+        new SerializerClassGenerator().generateClass(clazz);
     }
 
-    public void generateSerializerClass() {
-        Class<?> clazz = DocTypeDecl.class;
+    public void generateClass(Class<?> clazz) {
 //        System.out.println(clazz.getName());
         String clazzName = clazz.getName();
         String[] splitClazzName = clazzName.split("\\.");
