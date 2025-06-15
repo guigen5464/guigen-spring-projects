@@ -1,13 +1,10 @@
 package work.guigen.projects.xml;
 
-import io.micrometer.common.util.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.dtd.DocTypeDecl;
+import work.guigen.projects.xml.dtd.ExternalID;
+import work.guigen.projects.xml.generator.FileHelper;
+import work.guigen.projects.xml.generator.GeneratorHelper;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Arrays;
 import java.util.Map;
 
 /**
@@ -16,25 +13,17 @@ import java.util.Map;
  */
 public class SerializerClassGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = DocTypeDecl.class;
+        Class<?> clazz = ExternalID.class;
         new SerializerClassGenerator().generateClass(clazz);
     }
 
     public void generateClass(Class<?> clazz) {
-//        System.out.println(clazz.getName());
         String clazzName = clazz.getName();
-        String[] splitClazzName = clazzName.split("\\.");
-        String clazzSimpleName = splitClazzName[splitClazzName.length - 1];
+        String clazzSimpleName = clazz.getSimpleName();
 
-        String[] splitSerializerPackageName = Arrays.copyOf(splitClazzName, splitClazzName.length - 1);
-        splitSerializerPackageName[splitSerializerPackageName.length - 1] = "serializer";
         String serializerSimpleName = clazzSimpleName + "Serializer";
-        String serializerPackageName = String.join(".", splitSerializerPackageName);
-//        String serializerName = serializerPackageName + "." + serializerSimpleName;
+        String serializerPackageName = new GeneratorHelper().generateCorrespondingPackage(clazz, "serializer");
         String otherCode = "";
-//        System.out.println(serializerPackageName);
-//        System.out.println(serializerSimpleName);
-//        System.out.println(serializerName);
 
         Map<String, String> valueMap = Map.of(
                 "clazzName", clazzName,
@@ -48,50 +37,13 @@ public class SerializerClassGenerator {
 //        System.out.println(serializerFileCode);
 
 
-        String serializerFileName = getSerializerFileName(serializerPackageName, serializerSimpleName);
+        String serializerFileName = new GeneratorHelper().getFileName(serializerPackageName, serializerSimpleName, true);
+
         System.out.println(serializerFileName);
-        File serializerFile = new File(serializerFileName);
-        if (!serializerFile.exists()) {
-            try {
-                serializerFile.createNewFile();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        try (FileWriter fileWriter = new FileWriter(serializerFileName)) {
-            fileWriter.write(serializerFileCode);
-            fileWriter.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        new FileHelper().createNewFile(serializerFileName);
+        new FileHelper().writeIntoFile(serializerFileName, serializerFileCode);
     }
 
-    /**
-     * 获取serializer文件的相对（项目的）地址
-     */
-    public String getSerializerFileName(String serializerPackageName, String serializerSimpleName) {
-        // 获取当前项目的绝对路径
-        File file = new File("");
-        System.out.println(file.getAbsolutePath());
-
-        StringBuilder builder = new StringBuilder(file.getAbsolutePath()).append(pathSplitter);
-        // 拼接模块
-        if (StringUtils.isNotEmpty(module)) {
-            builder.append(module).append(pathSplitter);
-        }
-        builder.append("src").append(pathSplitter)
-                .append("main").append(pathSplitter)
-                .append("java").append(pathSplitter);
-        // 拼接文件夹和类名
-        builder.append(serializerPackageName.replaceAll("\\.", "\\\\"))
-                .append("\\")
-                .append(serializerSimpleName)
-                .append(".java");
-        return builder.toString();
-    }
-
-
-    public String module = "mybatis-web-xml";
     public String serializerTemplateCode = """
             package ${serializerPackageName};
                         
@@ -117,9 +69,5 @@ public class SerializerClassGenerator {
             }
             """;
 
-    /**
-     * windows用"\"作为文件路径的划分符
-     */
-    public String pathSplitter = "\\";
 
 }

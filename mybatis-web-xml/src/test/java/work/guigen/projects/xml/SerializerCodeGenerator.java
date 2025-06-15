@@ -2,7 +2,7 @@ package work.guigen.projects.xml;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.dtd.Prolog;
+import work.guigen.projects.xml.dtd.ExternalID;
 
 import java.lang.reflect.Field;
 import java.util.Map;
@@ -13,7 +13,9 @@ import java.util.Map;
 public class SerializerCodeGenerator {
 
     public static void main(String[] args) {
-        new SerializerCodeGenerator().generateSerializerCode(Prolog.class);
+        // param to modify
+        Class<?> clazz = ExternalID.class;
+        new SerializerCodeGenerator().generateSerializerCode(clazz);
     }
 
     public void generateSerializerCode(Class<?> clazz) {

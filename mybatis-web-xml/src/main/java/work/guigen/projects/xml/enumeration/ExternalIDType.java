@@ -1,6 +1,6 @@
 package work.guigen.projects.xml.enumeration;
 
-public enum ExternalID {
+public enum ExternalIDType {
     SYSTEM, PUBLIC;
 
 }

@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.enumeration.ExternalID;
+//import work.guigen.projects.xml.enumeration.ExternalID;
 import work.guigen.projects.xml.serializer.PrologSerializer;
 
 /**
@@ -26,7 +26,10 @@ public class DocTypeDecl {
     /**
      * SYSTEM or PUBLIC
      */
-    private ExternalID externalID;
+//    private ExternalID externalID;
+    /**
+     * 暂时没用到
+     */
     private IntSubset intSubset;
 
 }

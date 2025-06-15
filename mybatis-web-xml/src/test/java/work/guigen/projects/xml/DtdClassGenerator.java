@@ -1,11 +1,9 @@
 package work.guigen.projects.xml;
 
-import io.micrometer.common.util.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.projects.xml.generator.FileHelper;
+import work.guigen.projects.xml.generator.GeneratorHelper;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.Map;
 
@@ -16,7 +14,7 @@ import java.util.Map;
 public class DtdClassGenerator {
     public static void main(String[] args) {
         // parameter to modify
-        String clazzSimpleName = "IntSubset";
+        String clazzSimpleName = "PubIdLiteral";
         String packageName = "work.guigen.projects.xml.dtd";
         String comment = """
                 /**
@@ -47,51 +45,14 @@ public class DtdClassGenerator {
         // 打印要生成的serializer文件的代码
 //        System.out.println(fileCode);
 
-
-        String fileName = getFileName(packageName, clazzSimpleName);
+        String fileName = new GeneratorHelper().getFileName(packageName, clazzSimpleName, true);
         System.out.println(fileName);
-        File file = new File(fileName);
-        if (!file.exists()) {
-            try {
-                file.createNewFile();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        try (FileWriter fileWriter = new FileWriter(fileName)) {
-            fileWriter.write(fileCode);
-            fileWriter.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+
+        new FileHelper().createNewFile(fileName);
+        new FileHelper().writeIntoFile(fileName, fileCode);
+
     }
 
-    /**
-     * 获取serializer文件的相对（项目的）地址
-     */
-    public String getFileName(String packageName, String clazzSimpleName) {
-        // 获取当前项目的绝对路径
-        File file = new File("");
-        System.out.println(file.getAbsolutePath());
-
-        StringBuilder builder = new StringBuilder(file.getAbsolutePath()).append(pathSplitter);
-        // 拼接模块
-        if (StringUtils.isNotEmpty(module)) {
-            builder.append(module).append(pathSplitter);
-        }
-        builder.append("src").append(pathSplitter)
-                .append("main").append(pathSplitter)
-                .append("java").append(pathSplitter);
-        // 拼接文件夹和类名
-        builder.append(packageName.replaceAll("\\.", "\\\\"))
-                .append("\\")
-                .append(clazzSimpleName)
-                .append(".java");
-        return builder.toString();
-    }
-
-
-    public String module = "mybatis-web-xml";
     public String dtdTemplateCode = """
             package work.guigen.projects.xml.dtd;
              
@@ -111,9 +72,5 @@ public class DtdClassGenerator {
              
             """;
 
-    /**
-     * windows用"\"作为文件路径的划分符
-     */
-    public String pathSplitter = "\\";
 
 }

@@ -4,9 +4,9 @@ import work.guigen.projects.xml.dtd.Prolog;
 
 public class PrologHelper {
     public Prolog createDefault() {
-        Prolog prolog = new Prolog();
-        prolog.setXmlDecl(new XmlDeclHelper().createDefault());
-        return prolog;
+        Prolog value = new Prolog();
+        value.setXmlDecl(new XmlDeclHelper().createDefault());
+        return value;
     }
 
 }

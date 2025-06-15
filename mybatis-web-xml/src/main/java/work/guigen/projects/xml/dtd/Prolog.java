@@ -22,5 +22,6 @@ import work.guigen.projects.xml.serializer.PrologSerializer;
 //@AllArgsConstructor
 public class Prolog {
     private XmlDecl xmlDecl;
+    private DocTypeDecl docTypeDecl;
 
 }
