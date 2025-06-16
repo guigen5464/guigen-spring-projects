@@ -11,7 +11,9 @@ public class ExternalIDSerializer implements BeanSerializer {
         ExternalID value = (ExternalID) bean;
         StringBuilder builder = new StringBuilder();
         if (value.getExternalIDType() != null) {
-            builder.append(" ").append(value.getExternalIDType());
+            // 主动换行
+            builder.append("\n\t\t")
+                    .append(value.getExternalIDType());
         }
         if (value.getPubIdLiteral() != null) {
             builder.append(" \"")
@@ -19,7 +21,9 @@ public class ExternalIDSerializer implements BeanSerializer {
                     .append("\"");
         }
         if (value.getSystemLiteral() != null) {
-            builder.append(" \"")
+            // 主动换行
+            builder.append("\n\t\t")
+                    .append("\"")
                     .append(value.getSystemLiteral())
                     .append("\"");
         }

@@ -19,6 +19,7 @@ public class DocTypeDeclSerializer implements BeanSerializer {
                 builder.append(serializeCode);
             }
         }
+        builder.append(">");
         return builder.toString();
     }
 
