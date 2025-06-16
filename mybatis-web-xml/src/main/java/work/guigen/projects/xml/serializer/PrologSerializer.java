@@ -14,23 +14,6 @@ public class PrologSerializer implements BeanSerializer {
         return serializeField(((Prolog) bean).getXmlDecl());
     }
 
-    public String serializeField(Object value) {
-        if (value != null) {
-            Serializer serializer = value.getClass().getAnnotation(Serializer.class);
-            if (serializer != null) {
-                try {
-                    Class<? extends BeanSerializer> valueSerializerClass = serializer.serializer();
-                    BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
-                    return valueSerializer.serialize(value);
-                } catch (NoSuchMethodException | InvocationTargetException | InstantiationException |
-                         IllegalAccessException e) {
-                    throw new IllegalArgumentException(e);
-                }
-            }
-        }
-        return null;
-    }
-
     @Override
     public List<Class<?>> getSupportedClasses() {
         return List.of(Prolog.class);

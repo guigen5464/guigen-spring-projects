@@ -1,7 +1,7 @@
 package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.dtd.ExternalID;
+import work.guigen.projects.xml.dtd.DocTypeDecl;
 import work.guigen.projects.xml.generator.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 
@@ -11,10 +11,10 @@ import java.util.Map;
  * 生成序列化类对应的代码
  * NOTE: 这个会覆盖原来的代码
  */
-public class SerializerClassGenerator {
+public class SerializerGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = ExternalID.class;
-        new SerializerClassGenerator().generateClass(clazz);
+        Class<?> clazz = DocTypeDecl.class;
+        new SerializerGenerator().generateClass(clazz);
     }
 
     public void generateClass(Class<?> clazz) {
@@ -22,7 +22,7 @@ public class SerializerClassGenerator {
         String clazzSimpleName = clazz.getSimpleName();
 
         String serializerSimpleName = clazzSimpleName + "Serializer";
-        String serializerPackageName = new GeneratorHelper().generateCorrespondingPackage(clazz, "serializer");
+        String serializerPackageName = new GeneratorHelper().getSerializerPackage(clazz);
         String otherCode = "";
 
         Map<String, String> valueMap = Map.of(

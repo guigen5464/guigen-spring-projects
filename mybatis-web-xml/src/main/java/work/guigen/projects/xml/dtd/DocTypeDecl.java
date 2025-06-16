@@ -5,8 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import work.guigen.projects.xml.annotation.Serializer;
-//import work.guigen.projects.xml.enumeration.ExternalID;
-import work.guigen.projects.xml.serializer.PrologSerializer;
+import work.guigen.projects.xml.serializer.DocTypeDeclSerializer;
 
 /**
  * xml定义
@@ -20,13 +19,13 @@ import work.guigen.projects.xml.serializer.PrologSerializer;
 @Data
 @SuperBuilder
 @NoArgsConstructor
-@Serializer(serializer = PrologSerializer.class)
+@Serializer(serializer = DocTypeDeclSerializer.class)
 public class DocTypeDecl {
     private String name;
     /**
      * SYSTEM or PUBLIC
      */
-//    private ExternalID externalID;
+    private ExternalID externalID;
     /**
      * 暂时没用到
      */

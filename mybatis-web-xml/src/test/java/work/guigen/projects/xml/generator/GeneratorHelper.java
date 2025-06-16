@@ -17,7 +17,7 @@ public class GeneratorHelper {
      *      work.guigen.projects.xml.serializer
      * </pre>
      */
-    public String generateCorrespondingPackage(Class<?> clazz, String packageName) {
+    public String getCorrespondingPackage(Class<?> clazz, String packageName) {
         return getParentPackage(clazz) + "." + packageName;
     }
 
@@ -33,11 +33,24 @@ public class GeneratorHelper {
         return String.join(".", parentPackage);
     }
 
+    /**
+     * 常用的几个地址
+     */
+    public String getHelperPackage(Class<?> clazz) {
+        return getCorrespondingPackage(clazz, "helper");
+    }
+
+    /**
+     * 常用的几个地址
+     */
+    public String getSerializerPackage(Class<?> clazz) {
+        return getCorrespondingPackage(clazz, "serializer");
+    }
 
     /**
      * 获取serializer文件的相对（项目的）地址
      */
-    public String getFileName(String serializerPackageName, String simpleName, boolean isMain) {
+    public String getFileName(String packageName, String simpleName, boolean isMain) {
         // 获取当前项目的绝对路径
         File file = new File("");
         System.out.println(file.getAbsolutePath());
@@ -53,7 +66,7 @@ public class GeneratorHelper {
                 .append(mainOrTest).append(pathSplitter)
                 .append("java").append(pathSplitter);
         // 拼接文件夹和类名
-        builder.append(serializerPackageName.replaceAll("\\.", "\\\\"))
+        builder.append(packageName.replaceAll("\\.", "\\\\"))
                 .append("\\")
                 .append(simpleName)
                 .append(".java");

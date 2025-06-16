@@ -10,7 +10,15 @@ public class DocTypeDeclSerializer implements BeanSerializer {
         checkClass(bean);
         DocTypeDecl value = (DocTypeDecl) bean;
         StringBuilder builder = new StringBuilder();
-        
+        builder.append("<!DOCTYPE");
+        builder.append(" ")
+                .append(value.getName());
+        if (value.getExternalID() != null) {
+            String serializeCode = serializeField(value.getExternalID());
+            if (serializeCode != null) {
+                builder.append(serializeCode);
+            }
+        }
         return builder.toString();
     }
 

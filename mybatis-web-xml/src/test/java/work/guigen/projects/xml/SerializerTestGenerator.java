@@ -1,7 +1,7 @@
 package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.dtd.ExternalID;
+import work.guigen.projects.xml.dtd.DocTypeDecl;
 import work.guigen.projects.xml.generator.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 
@@ -12,19 +12,19 @@ import java.util.Map;
  * 生成序列化测试类对应的代码
  * NOTE: 这个会覆盖原来的代码
  */
-public class SerializerTestClassGenerator {
+public class SerializerTestGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = ExternalID.class;
-        new SerializerTestClassGenerator().generateClass(clazz);
+        Class<?> clazz = DocTypeDecl.class;
+        new SerializerTestGenerator().generateClass(clazz);
     }
 
     public void generateClass(Class<?> clazz) {
         String clazzSimpleName = clazz.getSimpleName();
 
-        String serializerTestPackageName = new GeneratorHelper().generateCorrespondingPackage(clazz, "serializer");
+        String serializerTestPackageName = new GeneratorHelper().getSerializerPackage(clazz);
         String serializerSimpleName = clazzSimpleName + "Serializer";
         String serializerTestSimpleName = clazzSimpleName + "SerializerTest";
-        String helperPackageName = new GeneratorHelper().generateCorrespondingPackage(clazz, "helper");
+        String helperPackageName = new GeneratorHelper().getHelperPackage(clazz);
         String helperSimpleName = clazzSimpleName + "Helper";
 
 
