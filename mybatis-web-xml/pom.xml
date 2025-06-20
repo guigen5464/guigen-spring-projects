@@ -9,7 +9,6 @@
         <version>1.0.0</version>
     </parent>
 
-    <groupId>work.guigen.knowledge</groupId>
     <artifactId>mybatis-web-xml</artifactId>
 
     <properties>
@@ -23,6 +22,16 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-text</artifactId>
             <version>1.13.1</version>
+        </dependency>
+        <dependency>
+            <groupId>work.guigen.projects</groupId>
+            <artifactId>mybatis-web</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>work.guigen.projects</groupId>
+            <artifactId>mybatis-web-example</artifactId>
+            <version>1.0.0</version>
         </dependency>
     </dependencies>
 

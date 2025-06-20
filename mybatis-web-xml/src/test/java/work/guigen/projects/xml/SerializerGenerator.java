@@ -1,7 +1,7 @@
 package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.dtd.DocTypeDecl;
+import work.guigen.projects.xml.dtd.*;
 import work.guigen.projects.xml.generator.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 
@@ -13,7 +13,7 @@ import java.util.Map;
  */
 public class SerializerGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = DocTypeDecl.class;
+        Class<?> clazz = CharData.class;
         new SerializerGenerator().generateClass(clazz);
     }
 
@@ -22,7 +22,7 @@ public class SerializerGenerator {
         String clazzSimpleName = clazz.getSimpleName();
 
         String serializerSimpleName = clazzSimpleName + "Serializer";
-        String serializerPackageName = new GeneratorHelper().getSerializerPackage(clazz);
+        String serializerPackageName = new GeneratorHelper().getSerializerPackage(clazz, "dtd");
         String otherCode = "";
 
         Map<String, String> valueMap = Map.of(
@@ -32,7 +32,7 @@ public class SerializerGenerator {
                 "serializerPackageName", serializerPackageName,
                 "otherCode", otherCode
         );
-        String serializerFileCode = new StringSubstitutor(valueMap).replace(serializerTemplateCode);
+        String serializerFileCode = new StringSubstitutor(valueMap).replace(templateCode);
         // 打印要生成的serializer文件的代码
 //        System.out.println(serializerFileCode);
 
@@ -44,7 +44,7 @@ public class SerializerGenerator {
         new FileHelper().writeIntoFile(serializerFileName, serializerFileCode);
     }
 
-    public String serializerTemplateCode = """
+    public String templateCode = """
             package ${serializerPackageName};
                         
             import ${clazzName};

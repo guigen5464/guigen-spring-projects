@@ -1,5 +1,6 @@
 package work.guigen.projects.xml;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
 import work.guigen.projects.xml.generator.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
@@ -14,12 +15,15 @@ import java.util.Map;
 public class DtdClassGenerator {
     public static void main(String[] args) {
         // parameter to modify
-        String clazzSimpleName = "PubIdLiteral";
-        String packageName = "work.guigen.projects.xml.dtd";
+//        String clazzSimpleName = StringUtils.capitalize("select") + "Elem";
+//        boolean isMybatis = true;
+        String clazzSimpleName = "CharData";
+        boolean isMybatis = false;
         String comment = """
                 /**
                  *
                  */""";
+        String packageName = isMybatis ? "work.guigen.projects.xml.dtd.mybatis" : "work.guigen.projects.xml.dtd";
 //        String comment = """
 //                /**
 //                 * (markupdecl | DeclSep)*
@@ -37,11 +41,12 @@ public class DtdClassGenerator {
 
         Map<String, String> valueMap = Map.of(
                 "clazzSimpleName", clazzSimpleName,
+                "packageName", packageName,
                 "serializerSimpleName", serializerSimpleName,
                 "serializerPackageName", serializerPackageName,
                 "comment", comment
         );
-        String fileCode = new StringSubstitutor(valueMap).replace(dtdTemplateCode);
+        String fileCode = new StringSubstitutor(valueMap).replace(templateCode);
         // 打印要生成的serializer文件的代码
 //        System.out.println(fileCode);
 
@@ -53,20 +58,18 @@ public class DtdClassGenerator {
 
     }
 
-    public String dtdTemplateCode = """
-            package work.guigen.projects.xml.dtd;
+    public String templateCode = """
+            package ${packageName};
              
             import lombok.Data;
             import lombok.NoArgsConstructor;
-            import lombok.experimental.SuperBuilder;
             import work.guigen.projects.xml.annotation.Serializer;
-            // import ${serializerPackageName}.${serializerSimpleName};
+            //import ${serializerPackageName}.${serializerSimpleName};
                         
             ${comment}
             @Data
-            @SuperBuilder
             @NoArgsConstructor
-            // @Serializer(serializer = ${serializerSimpleName}.class)
+            //@Serializer(serializer = ${serializerSimpleName}.class)
             public class ${clazzSimpleName} {
             }
              

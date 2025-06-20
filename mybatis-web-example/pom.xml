@@ -9,7 +9,7 @@
         <version>1.0.0</version>
     </parent>
 
-    <groupId>work.guigen.archetype</groupId>
+    <groupId>work.guigen.projects</groupId>
     <artifactId>mybatis-web-example</artifactId>
 
     <properties>

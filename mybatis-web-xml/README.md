@@ -6,4 +6,9 @@
   + https://www.w3.org/TR/xml/#sec-well-formed
 + prolog（序言、开场白）
   + https://www.w3.org/TR/xml/#NT-prolog
-  + 
+
+
+
+# 其他
+
+说不定可以把xml部分单独抽出来做一个项目，不放在mybatis里面

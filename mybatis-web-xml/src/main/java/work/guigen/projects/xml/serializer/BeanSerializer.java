@@ -39,13 +39,24 @@ public interface BeanSerializer {
     /**
      * 为null表示都支持
      * 为empty list表示都不支持
+     * <p>
+     * 当要校验的对象为支持的类的子类的话，也会通过校验。
      */
     List<Class<?>> getSupportedClasses();
 
     default void checkClass(Object bean) {
-        if (getSupportedClasses() != null && !getSupportedClasses().contains(bean.getClass())) {
-            throw new IllegalArgumentException("unsupported bean class checked. bean class" + bean.getClass()
-                    + ". supported class:" + getSupportedClasses());
+        if (getSupportedClasses() != null) {
+            boolean support = false;
+            for (Class<?> supportedClass : getSupportedClasses()) {
+                // 如果支持的类 是 要序列化的对象的父类，也会支持
+                if (supportedClass.isAssignableFrom(bean.getClass())) {
+                    support = true;
+                }
+            }
+            if (!support) {
+                throw new IllegalArgumentException("unsupported bean class checked. bean class" + bean.getClass()
+                        + ". supported class:" + getSupportedClasses());
+            }
         }
     }
 
