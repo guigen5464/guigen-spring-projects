@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import work.guigen.projects.annotation.MapperId;
+import work.guigen.projects.annotation.MapperExclude;
 import work.guigen.projects.annotation.MapperInclude;
 
 import java.util.Date;
@@ -21,18 +21,16 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ExampleAbc {
-    @MapperId
+    @MapperInclude(isId = true)
     private String id;
-//    @MapperInclude
+    @MapperExclude
     private String name;
     /**
      * 创建者id
      */
-//    @MapperInclude
+    @MapperExclude
     private Long creatorId;
-    @MapperInclude
     private Date createTime;
-    @MapperInclude
     private Date updateTime;
 
 }

@@ -2,6 +2,7 @@ package work.guigen.projects.xml.dtd;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.serializer.BeanSerializer;
 import work.guigen.projects.xml.serializer.ElementSerializer;
@@ -16,6 +17,7 @@ import java.util.List;
  * </pre>
  */
 @Data
+@ToString(exclude = "depth")
 @NoArgsConstructor
 @Serializer(serializer = ElementSerializer.class)
 public class Element implements DepthAware {
@@ -153,6 +155,25 @@ public class Element implements DepthAware {
 
     public void addContentItem(DepthAware e) {
         getContentElements().add(new ContentElement(e));
+    }
+
+    public void setElements(List<Element> elements) {
+        List<ContentElement> contentElements = getContentElements();
+        contentElements.clear();
+        if (elements != null) {
+            for (Element element : elements) {
+                contentElements.add(new ContentElement(element));
+            }
+        }
+    }
+
+    public void addElements(List<Element> elements) {
+        List<ContentElement> contentElements = getContentElements();
+        if (elements != null) {
+            for (Element element : elements) {
+                contentElements.add(new ContentElement(element));
+            }
+        }
     }
 
     public String serialize() {

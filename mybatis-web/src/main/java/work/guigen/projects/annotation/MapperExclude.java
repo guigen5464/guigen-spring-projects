@@ -6,13 +6,11 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * 排除单个字段
- * 如果一个类的字段包含@MapperInclude，则生成xml字段的时候，
- * 只有@MapperInclude生效，即只包含有@MapperInclude的字段。
- * 如果一个类的字段不包含@MapperInclude，但是包括@MapperExclude，则生成xml字段的时候，
- * 只有@MapperExclude生效，即只包含没有@MapperExclude的字段。
- * 如果都不包含，则生成的xml文件不包含任何字段
- * 注：MapperId单独处理id字段
+ * 打算复用lombok中include和exclude的逻辑
+ * 1. 默认情况下都包含（无注解）
+ * 2. 包含exclude则排除（无论是否包含include，exclude的优先级更高）
+ * 3. 如果类上（非字段）存在include注解，并且有类似onlyExplicitlyIncluded（只展示显示包含的字段）的变量
+ *    则只包含有include的变量
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(value = {ElementType.FIELD})

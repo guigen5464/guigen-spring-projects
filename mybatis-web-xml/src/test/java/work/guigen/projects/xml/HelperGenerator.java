@@ -1,7 +1,8 @@
 package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.dtd.STag;
+import work.guigen.projects.xml.dtd.*;
+import work.guigen.projects.xml.dtd.mybatis.*;
 import work.guigen.projects.xml.generator.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 
@@ -13,18 +14,21 @@ import java.util.Map;
  */
 public class HelperGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = STag.class;
+        Class<?> clazz = Element.class;
         new HelperGenerator().generateClass(clazz);
     }
 
     public void generateClass(Class<?> clazz) {
         String clazzSimpleName = clazz.getSimpleName();
+        String clazzPackageName = clazz.getPackageName();
         String helperSimpleName = clazzSimpleName + "Helper";
         String helperPackageName = new GeneratorHelper().getHelperPackage(clazz, "dtd");
 
         Map<String, String> valueMap = Map.of(
+                "clazzSimpleName", clazzSimpleName,
+                "clazzPackageName", clazzPackageName,
                 "helperSimpleName", helperSimpleName,
-                "clazzSimpleName", clazzSimpleName
+                "helperPackageName", helperPackageName
         );
         String fileCode = new StringSubstitutor(valueMap).replace(templateCode);
         // 打印要生成的文件的代码
@@ -39,9 +43,9 @@ public class HelperGenerator {
     }
 
     public String templateCode = """
-            package work.guigen.projects.xml.helper;
+            package ${helperPackageName};
               
-            import work.guigen.projects.xml.dtd.${clazzSimpleName};
+            import ${clazzPackageName}.${clazzSimpleName};
               
             public class ${helperSimpleName} {
                 public ${clazzSimpleName} createDefault() {

@@ -1,8 +1,8 @@
 package work.guigen.projects.xml.dtd.mybatis;
 
-import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.ToString;
+import lombok.Getter;
+import lombok.Setter;
 import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.dtd.Element;
 import work.guigen.projects.xml.dtd.EmptyElemTag;
@@ -14,8 +14,8 @@ import work.guigen.projects.xml.serializer.ElementSerializer;
 /**
  *
  */
-@Data
-@ToString(callSuper = true)
+@Getter
+@Setter
 @EqualsAndHashCode(callSuper = true)
 @Serializer(serializer = ElementSerializer.class)
 public class ResultElem extends Element {

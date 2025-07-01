@@ -1,5 +1,6 @@
 package work.guigen.projects.xml.builder;
 
+import work.guigen.projects.xml.dtd.mybatis.ResultElem;
 import work.guigen.projects.xml.mapper.FieldResult;
 import work.guigen.util.CaseUtils;
 
@@ -18,6 +19,7 @@ public class FieldResultBuilder {
                 .property(property)
                 .build();
     }
+
 
     /**
      * 根据 field 列表构建对应的 FieldResult 列表
