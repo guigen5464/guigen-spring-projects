@@ -44,27 +44,6 @@ public class SelectBuilderTest {
         System.out.println(select.serialize());
     }
 
-    /**
-     * 序列化过程中尖括号不好处理
-     */
-//    @Test
-//    public void testBuildData() {
-//        Select select = new Select();
-//        select.setId("123");
-//        select.setResultMap("testMap");
-//        select.setContent("""
-//                select *
-//                from ${tableName}
-//                <where>
-//                    id = #{id}
-//                </where>""");
-//
-//        XStream xstream = XStreamHelper.getDefaultXStream();
-////        // 自动检测注解
-////        xstream.autodetectAnnotations(true);
-//        xstream.processAnnotations(Select.class);
-//        System.out.println(xstream.toXML(select));
-//    }
     @Test
     public void testBuildData() {
         Select select = Select.builder()

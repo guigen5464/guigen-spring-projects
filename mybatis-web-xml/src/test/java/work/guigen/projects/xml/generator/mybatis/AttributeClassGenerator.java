@@ -15,7 +15,7 @@ import java.util.Map;
 public class AttributeClassGenerator {
     public static void main(String[] args) {
         // parameter to modify
-        String attributeName = "resultMap";
+        String attributeName = "parameterType";
         String packageName = "work.guigen.projects.xml.dtd.mybatis.attribute";
 
         new AttributeClassGenerator().generateClass(attributeName, packageName);
