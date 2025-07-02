@@ -5,7 +5,7 @@ import lombok.Setter;
 import work.guigen.projects.annotation.MapperExclude;
 import work.guigen.projects.annotation.MapperId;
 import work.guigen.projects.annotation.MapperInclude;
-import work.guigen.projects.xml.helper.ResultMapHelper;
+import work.guigen.projects.xml.helper.mybatis.ResultMapElemHelper;
 import work.guigen.projects.xml.mapper.IdResult;
 import work.guigen.projects.xml.mapper.ResultMap;
 import work.guigen.util.CaseUtils;
@@ -23,9 +23,7 @@ public class ResultMapperBuilder {
     @Getter
     @Setter
     private FieldResultBuilder fieldResultBuilder = new FieldResultBuilder();
-    @Getter
-    @Setter
-    private ResultMapHelper resultMapHelper = new ResultMapHelper();
+
 
     /**
      * 根据clazz构造resultMap
@@ -37,7 +35,7 @@ public class ResultMapperBuilder {
         ResultMap resultMap = new ResultMap();
         resultMap.setFieldResults(new ArrayList<>());
         // 设置resultMap名字
-        resultMap.setId(resultMapHelper.getResultMapName(clazz));
+        resultMap.setId(new ResultMapElemHelper().getDefaultResultMapName(clazz));
         // 设置type
         resultMap.setType(clazz.getName());
         // 校验实体类

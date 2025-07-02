@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public class HelperGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = Element.class;
+        Class<?> clazz = InsertElem.class;
         new HelperGenerator().generateClass(clazz);
     }
 

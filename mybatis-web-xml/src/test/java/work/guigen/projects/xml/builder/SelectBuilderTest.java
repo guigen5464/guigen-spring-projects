@@ -1,14 +1,12 @@
 package work.guigen.projects.xml.builder;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-import com.fasterxml.jackson.dataformat.xml.ser.ToXmlGenerator;
 import org.apache.commons.text.StringSubstitutor;
 import org.junit.jupiter.api.Test;
 import work.guigen.projects.entity.ExampleAbc;
 import work.guigen.projects.xml.dtd.mybatis.SelectElem;
 import work.guigen.projects.xml.helper.MapperHelper;
-import work.guigen.projects.xml.helper.ResultMapHelper;
+import work.guigen.projects.xml.helper.mybatis.ResultMapElemHelper;
 import work.guigen.projects.xml.mapper.Select;
 
 import java.util.HashMap;
@@ -24,7 +22,7 @@ public class SelectBuilderTest {
     @Test
     public void testBuildFind() throws JsonProcessingException {
         Class<?> clazz = ExampleAbc.class;
-        String resultMapName = new ResultMapHelper().getResultMapName(clazz);
+        String resultMapName = new ResultMapElemHelper().getDefaultResultMapName(clazz);
         String tableName = MapperHelper.getInstance().getTableNameByEntity(clazz);
         String sql = new SelectBuilder().buildFindSql(tableName);
 
@@ -37,7 +35,7 @@ public class SelectBuilderTest {
     @Test
     public void testBuildGetOne() throws JsonProcessingException {
         Class<?> clazz = ExampleAbc.class;
-        String resultMapName = new ResultMapHelper().getResultMapName(clazz);
+        String resultMapName = new ResultMapElemHelper().getDefaultResultMapName(clazz);
         String tableName = MapperHelper.getInstance().getTableNameByEntity(clazz);
         SelectElem select = new SelectBuilder().buildGetOne(resultMapName, tableName);
 
