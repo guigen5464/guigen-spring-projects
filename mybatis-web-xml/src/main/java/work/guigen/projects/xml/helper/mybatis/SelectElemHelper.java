@@ -20,18 +20,18 @@ public class SelectElemHelper {
 //    }
 
     public SelectElem recognizeFind(Class<?> clazz) {
-        new MapperHelper().checkClazzNotNull(clazz);
+        new MapperElemHelper().checkClazzNotNull(clazz);
         String resultMapName = new ResultMapElemHelper().getDefaultResultMapName(clazz);
-        String tableName = new MapperHelper().getDefaultTableName(clazz);
+        String tableName = new MapperElemHelper().getDefaultTableName(clazz);
         String value = new StringSubstitutor(Map.of("tableName", tableName))
                 .replace(mapperConfiguration.selectSqlProperties().getFindSql());
         return new SelectElem("find", resultMapName, value);
     }
 
     public SelectElem recognizeGetOne(Class<?> clazz) {
-        new MapperHelper().checkClazzNotNull(clazz);
+        new MapperElemHelper().checkClazzNotNull(clazz);
         String resultMapName = new ResultMapElemHelper().getDefaultResultMapName(clazz);
-        String tableName = new MapperHelper().getDefaultTableName(clazz);
+        String tableName = new MapperElemHelper().getDefaultTableName(clazz);
         String value = new StringSubstitutor(Map.of("tableName", tableName))
                 .replace(mapperConfiguration.selectSqlProperties().getGetOneSql());
         return new SelectElem("getOne", resultMapName, value);

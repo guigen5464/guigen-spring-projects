@@ -9,7 +9,6 @@ import work.guigen.projects.xml.dtd.mybatis.ResultElem;
 import work.guigen.projects.xml.dtd.mybatis.attribute.ColumnAttribute;
 import work.guigen.projects.xml.dtd.mybatis.attribute.PropertyAttribute;
 import work.guigen.projects.xml.properties.mybatis.MapperConfiguration;
-import work.guigen.projects.xml.recognizer.mybatis.MybatisClassRecognizer;
 
 import java.util.List;
 import java.util.Map;
@@ -26,10 +25,10 @@ public class InsertElemHelper {
 //    }
 
     public InsertElem recognizeSave(Class<?> clazz) {
-        new MapperHelper().checkClazzNotNull(clazz);
-        String tableName = new MapperHelper().getDefaultTableName(clazz);
+        new MapperElemHelper().checkClazzNotNull(clazz);
+        String tableName = new MapperElemHelper().getDefaultTableName(clazz);
 
-        IdElem idElem = new MybatisClassRecognizer().recognizeIdElem(clazz);
+        IdElem idElem = new IdElemHelper().recognizeIdElem(clazz);
         String keyProperty = null;
         String keyColumn = null;
         String useGeneratedKeys = null;
@@ -41,7 +40,7 @@ public class InsertElemHelper {
         }
         // 获取value
         // columns 和 values
-        List<ResultElem> resultElems = new MybatisClassRecognizer().recognizeResultElems(clazz);
+        List<ResultElem> resultElems = new ResultElemHelper().recognizeResultElems(clazz);
         String insertColumns = getInsertColumns(resultElems);
         String insertValues = getInsertValues(resultElems);
         String value = new StringSubstitutor(Map.of(

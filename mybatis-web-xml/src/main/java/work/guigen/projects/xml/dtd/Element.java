@@ -180,9 +180,13 @@ public class Element implements DepthAware {
         Serializer serializer = this.getClass().getAnnotation(Serializer.class);
         if (serializer != null) {
             try {
-                Class<? extends BeanSerializer> valueSerializerClass = serializer.serializer();
-                BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
-                return valueSerializer.serialize(this);
+                Class<? extends BeanSerializer>[] valueSerializerClasses = serializer.serializer();
+                StringBuilder builder = new StringBuilder();
+                for (Class<? extends BeanSerializer> valueSerializerClass : valueSerializerClasses) {
+                    BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
+                    builder.append(valueSerializer.serialize(this));
+                }
+                return builder.toString();
             } catch (NoSuchMethodException | InvocationTargetException | InstantiationException |
                      IllegalAccessException e) {
                 throw new IllegalArgumentException(e);

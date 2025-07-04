@@ -24,9 +24,13 @@ public interface BeanSerializer {
             Serializer serializer = value.getClass().getAnnotation(Serializer.class);
             if (serializer != null) {
                 try {
-                    Class<? extends BeanSerializer> valueSerializerClass = serializer.serializer();
-                    BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
-                    return valueSerializer.serialize(value);
+                    Class<? extends BeanSerializer>[] valueSerializerClasses = serializer.serializer();
+                    StringBuilder builder = new StringBuilder();
+                    for (Class<? extends BeanSerializer> valueSerializerClass : valueSerializerClasses) {
+                        BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
+                        builder.append(valueSerializer.serialize(value));
+                    }
+                    return builder.toString();
                 } catch (NoSuchMethodException | InvocationTargetException | InstantiationException |
                          IllegalAccessException e) {
                     throw new IllegalArgumentException(e);

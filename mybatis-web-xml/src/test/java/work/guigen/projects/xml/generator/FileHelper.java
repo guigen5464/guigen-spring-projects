@@ -14,6 +14,7 @@ public class FileHelper {
         File file = new File(fileName);
         if (!file.exists()) {
             try {
+                // FIXME 这里要先创建文件所在的文件夹
                 file.createNewFile();
             } catch (IOException e) {
                 throw new RuntimeException(e);

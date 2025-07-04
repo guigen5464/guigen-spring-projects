@@ -8,7 +8,7 @@ import work.guigen.projects.xml.dtd.ContentElement;
 import work.guigen.projects.xml.dtd.Element;
 import work.guigen.projects.xml.dtd.STag;
 import work.guigen.projects.xml.dtd.mybatis.attribute.NamespaceAttribute;
-import work.guigen.projects.xml.serializer.ElementSerializer;
+import work.guigen.projects.xml.serializer.mybatis.MapperElemSerializer;
 
 /**
  * Mapper Element
@@ -16,7 +16,7 @@ import work.guigen.projects.xml.serializer.ElementSerializer;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-@Serializer(serializer = ElementSerializer.class)
+@Serializer(serializer = MapperElemSerializer.class)
 public class MapperElem extends Element {
 
     public MapperElem() {
@@ -42,6 +42,10 @@ public class MapperElem extends Element {
     }
 
     public void addSelect(SelectElem item) {
+        addContentElement(new ContentElement(item));
+    }
+
+    public void addInsert(InsertElem item) {
         addContentElement(new ContentElement(item));
     }
 

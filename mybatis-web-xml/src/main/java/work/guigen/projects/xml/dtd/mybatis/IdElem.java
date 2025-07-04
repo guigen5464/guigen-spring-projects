@@ -4,10 +4,6 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.dtd.Element;
-import work.guigen.projects.xml.dtd.EmptyElemTag;
-import work.guigen.projects.xml.dtd.mybatis.attribute.ColumnAttribute;
-import work.guigen.projects.xml.dtd.mybatis.attribute.PropertyAttribute;
 import work.guigen.projects.xml.serializer.ElementSerializer;
 
 /**
@@ -17,20 +13,15 @@ import work.guigen.projects.xml.serializer.ElementSerializer;
 @Setter
 @EqualsAndHashCode(callSuper = true)
 @Serializer(serializer = ElementSerializer.class)
-public class IdElem extends Element {
+public class IdElem extends ResultFieldElem {
 
     public IdElem() {
         this(null, null);
     }
 
     public IdElem(String column, String property) {
-        super(new EmptyElemTag("id", null));
-        if (column != null) {
-            addAttribute(new ColumnAttribute(column));
-        }
-        if (property != null) {
-            addAttribute(new PropertyAttribute(property));
-        }
+        super(column, property);
+        getEmptyElemTag().setName("id");
     }
 
 //    /**
@@ -41,11 +32,6 @@ public class IdElem extends Element {
 //        addAttribute(new ColumnAttribute(null));
 //        addAttribute(new PropertyAttribute(null));
 //    }
-
-    @Override
-    public boolean useEmptyElemTag() {
-        return true;
-    }
 
 }
 

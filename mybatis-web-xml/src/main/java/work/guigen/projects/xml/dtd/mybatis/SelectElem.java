@@ -7,6 +7,7 @@ import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.dtd.*;
 import work.guigen.projects.xml.dtd.mybatis.attribute.*;
 import work.guigen.projects.xml.serializer.ElementSerializer;
+import work.guigen.projects.xml.serializer.common.NewLineSerializer;
 
 import java.util.List;
 
@@ -16,7 +17,7 @@ import java.util.List;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-@Serializer(serializer = ElementSerializer.class)
+@Serializer(serializer = {ElementSerializer.class, NewLineSerializer.class})
 public class SelectElem extends SqlElem {
 
     public SelectElem() {

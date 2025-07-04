@@ -11,6 +11,7 @@ import work.guigen.projects.xml.dtd.STag;
 import work.guigen.projects.xml.dtd.mybatis.attribute.IdAttribute;
 import work.guigen.projects.xml.dtd.mybatis.attribute.TypeAttribute;
 import work.guigen.projects.xml.serializer.ElementSerializer;
+import work.guigen.projects.xml.serializer.common.NewLineSerializer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +23,7 @@ import java.util.List;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-@Serializer(serializer = ElementSerializer.class)
+@Serializer(serializer = {ElementSerializer.class, NewLineSerializer.class})
 public class ResultMapElem extends Element {
 
     public ResultMapElem() {

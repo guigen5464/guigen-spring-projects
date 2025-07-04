@@ -11,7 +11,7 @@ public class IdAttributeTest {
         IdAttribute value = new IdAttribute("userResultMap");
         // System.out.println(new AttributeSerializer().serialize(value));
         System.out.println(IdAttribute.class.getAnnotation(Serializer.class)
-                .serializer()
+                .serializer()[0]
                 .getDeclaredConstructor()
                 .newInstance()
                 .serialize(value));

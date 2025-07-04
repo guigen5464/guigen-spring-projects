@@ -1,13 +1,16 @@
 package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.projects.util.PackageHelper;
 import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.dtd.mybatis.*;
-import work.guigen.projects.xml.dtd.*;
+import work.guigen.projects.xml.dtd.mybatis.InsertElem;
 import work.guigen.projects.xml.generator.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
+import work.guigen.projects.xml.serializer.BeanSerializer;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -26,20 +29,22 @@ public class SerializerTestGenerator {
         String clazzSimpleName = clazz.getSimpleName();
         String clazzName = clazz.getName();
         // 处理serializer
-        String serializerSimpleName;
-        String importSerializerCode;
+        String serializerSimpleName = null;
+        String importSerializersCode;
         Serializer serializer = clazz.getAnnotation(Serializer.class);
         if (serializer != null) {
-            serializerSimpleName = serializer.serializer().getSimpleName();
-            importSerializerCode = "import " + serializer.serializer().getName() + ";\n";
+            Class<? extends BeanSerializer>[] serializerClasses = serializer.serializer();
+            List<String> importSerializers = Arrays.stream(serializerClasses).map(serializerClass -> "import " + serializerClass.getName() + ";").toList();
+            importSerializersCode = String.join("\n", importSerializers);
+            serializerSimpleName = getSerializerSimpleName(clazz);
         } else {
             serializerSimpleName = clazz.getSimpleName() + "Serializer";
-            importSerializerCode = "";
+            importSerializersCode = "";
         }
 
         String serializerTestSimpleName = clazzSimpleName + "SerializerTest";
-        String serializerTestPackageName = new GeneratorHelper().getSerializerPackage(clazz, "dtd");
-        String helperPackageName = new GeneratorHelper().getHelperPackage(clazz, "dtd");
+        String serializerTestPackageName = new PackageHelper().getSerializerPackage(clazz, "dtd");
+        String helperPackageName = new PackageHelper().getHelperPackage(clazz, "dtd");
         String helperSimpleName = clazzSimpleName + "Helper";
 
         Map<String, String> initialValueMap = Map.of(
@@ -62,7 +67,7 @@ public class SerializerTestGenerator {
         HashMap<String, String> valueMap = new HashMap<>(initialValueMap);
         valueMap.putAll(Map.of(
                 "importHelperCode", importHelperCode,
-                "importSerializerCode", importSerializerCode,
+                "importSerializersCode", importSerializersCode,
                 "createObjectCode", createObjectCode
         ));
         String serializerFileCode = new StringSubstitutor(valueMap).replace(serializerTemplateCode);
@@ -79,8 +84,8 @@ public class SerializerTestGenerator {
 
     public String getSerializerSimpleName(Class<?> clazz) {
         Serializer serializer = clazz.getAnnotation(Serializer.class);
-        if (serializer != null) {
-            return serializer.serializer().getSimpleName();
+        if (serializer != null && serializer.serializer() != null && serializer.serializer().length != 0) {
+            return serializer.serializer()[0].getSimpleName();
         }
         return clazz.getSimpleName() + "Serializer";
     }
@@ -90,7 +95,7 @@ public class SerializerTestGenerator {
 
             import org.junit.jupiter.api.Test;
             import ${clazzName};
-            ${importHelperCode}${importSerializerCode}
+            ${importHelperCode}${importSerializersCode}
             public class ${serializerTestSimpleName} {
                 @Test
                 public void test() {

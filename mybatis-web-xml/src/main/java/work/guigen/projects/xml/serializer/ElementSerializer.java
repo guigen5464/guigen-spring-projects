@@ -19,13 +19,9 @@ public class ElementSerializer implements BeanSerializer {
         if (value.getSTag() != null) {
             String serializeCode = serializeField(value.getSTag());
             if (serializeCode != null) {
-                if (SerializeProperties.prettyPrint) {
-                    builder.append(indentString);
-                }
+                preprocessSTag(bean, builder, indentString);
                 builder.append(serializeCode);
-                if (addNewLineAfterTag) {
-                    builder.append("\n");
-                }
+                postprocessSTag(bean, builder, addNewLineAfterTag);
             }
         }
         if (value.getContent() != null) {
@@ -37,25 +33,17 @@ public class ElementSerializer implements BeanSerializer {
         if (value.getETag() != null) {
             String serializeCode = serializeField(value.getETag());
             if (serializeCode != null) {
-                if (SerializeProperties.prettyPrint) {
-                    builder.append(indentString);
-                }
+                preprocessETag(bean, builder, indentString);
                 builder.append(serializeCode);
-                if (addNewLineAfterTag) {
-                    builder.append("\n");
-                }
+                postprocessETag(bean, builder, addNewLineAfterTag);
             }
         }
         if (value.getEmptyElemTag() != null) {
             String serializeCode = serializeField(value.getEmptyElemTag());
             if (serializeCode != null) {
-                if (SerializeProperties.prettyPrint) {
-                    builder.append(indentString);
-                }
+                preprocessEmptyElemTag(bean, builder, indentString);
                 builder.append(serializeCode);
-                if (addNewLineAfterTag) {
-                    builder.append("\n");
-                }
+                postprocessEmptyElemTag(bean, builder, addNewLineAfterTag);
             }
         }
         return builder.toString();
@@ -96,5 +84,52 @@ public class ElementSerializer implements BeanSerializer {
         return List.of(Element.class);
     }
 
+    /**
+     * 默认的处理方法
+     */
+    public void defaultPreprocessSTag(Object bean, StringBuilder builder, String indentString) {
+        if (SerializeProperties.prettyPrint) {
+            builder.append(indentString);
+        }
+    }
+
+    /**
+     * 默认的处理方法
+     */
+    public void defaultPostprocessSTag(Object bean, StringBuilder builder, boolean addNewLineAfterTag) {
+        if (addNewLineAfterTag) {
+            builder.append("\n");
+        }
+    }
+
+    public void preprocessSTag(Object bean, StringBuilder builder, String indentString) {
+        defaultPreprocessSTag(bean, builder, indentString);
+    }
+
+    public void postprocessSTag(Object bean, StringBuilder builder, boolean addNewLineAfterTag) {
+        defaultPostprocessSTag(bean, builder, addNewLineAfterTag);
+    }
+
+    public void preprocessETag(Object bean, StringBuilder builder, String indentString) {
+        defaultPreprocessSTag(bean, builder, indentString);
+    }
+
+    public void postprocessETag(Object bean, StringBuilder builder, boolean addNewLineAfterTag) {
+        defaultPostprocessSTag(bean, builder, addNewLineAfterTag);
+    }
+
+    /**
+     * 预处理builder
+     */
+    public void preprocessEmptyElemTag(Object bean, StringBuilder builder, String indentString) {
+        defaultPreprocessSTag(bean, builder, indentString);
+    }
+
+    /**
+     * 后处理builder
+     */
+    public void postprocessEmptyElemTag(Object bean, StringBuilder builder, boolean addNewLineAfterTag) {
+        defaultPostprocessSTag(bean, builder, addNewLineAfterTag);
+    }
 
 }

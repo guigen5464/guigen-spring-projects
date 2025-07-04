@@ -1,6 +1,7 @@
 package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.projects.util.PackageHelper;
 import work.guigen.projects.xml.dtd.*;
 import work.guigen.projects.xml.dtd.mybatis.*;
 import work.guigen.projects.xml.generator.FileHelper;
@@ -14,7 +15,7 @@ import java.util.Map;
  */
 public class HelperGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = InsertElem.class;
+        Class<?> clazz = IdElem.class;
         new HelperGenerator().generateClass(clazz);
     }
 
@@ -22,7 +23,7 @@ public class HelperGenerator {
         String clazzSimpleName = clazz.getSimpleName();
         String clazzPackageName = clazz.getPackageName();
         String helperSimpleName = clazzSimpleName + "Helper";
-        String helperPackageName = new GeneratorHelper().getHelperPackage(clazz, "dtd");
+        String helperPackageName = new PackageHelper().getHelperPackage(clazz, "dtd");
 
         Map<String, String> valueMap = Map.of(
                 "clazzSimpleName", clazzSimpleName,

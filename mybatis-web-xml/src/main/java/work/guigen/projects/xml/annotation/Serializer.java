@@ -11,6 +11,6 @@ import java.lang.annotation.RetentionPolicy;
  */
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Serializer {
-    Class<? extends BeanSerializer> serializer();
+    Class<? extends BeanSerializer>[] serializer();
 
 }
