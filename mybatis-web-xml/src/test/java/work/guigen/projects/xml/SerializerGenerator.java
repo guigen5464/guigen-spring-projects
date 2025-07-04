@@ -15,7 +15,7 @@ import java.util.Map;
  */
 public class SerializerGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = MapperElem.class;
+        Class<?> clazz = XmlDocument.class;
         new SerializerGenerator().generateClass(clazz);
     }
 

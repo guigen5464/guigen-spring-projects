@@ -4,7 +4,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.serializer.BeanSerializer;
 import work.guigen.projects.xml.serializer.ElementSerializer;
 
 import java.lang.reflect.InvocationTargetException;
@@ -20,7 +19,7 @@ import java.util.List;
 @ToString(exclude = "depth")
 @NoArgsConstructor
 @Serializer(serializer = ElementSerializer.class)
-public class Element implements DepthAware {
+public class Element implements SimpleSerializable, DepthAware {
 
     /**
      * start tag
@@ -174,25 +173,6 @@ public class Element implements DepthAware {
                 contentElements.add(new ContentElement(element));
             }
         }
-    }
-
-    public String serialize() {
-        Serializer serializer = this.getClass().getAnnotation(Serializer.class);
-        if (serializer != null) {
-            try {
-                Class<? extends BeanSerializer>[] valueSerializerClasses = serializer.serializer();
-                StringBuilder builder = new StringBuilder();
-                for (Class<? extends BeanSerializer> valueSerializerClass : valueSerializerClasses) {
-                    BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
-                    builder.append(valueSerializer.serialize(this));
-                }
-                return builder.toString();
-            } catch (NoSuchMethodException | InvocationTargetException | InstantiationException |
-                     IllegalAccessException e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        return null;
     }
 
 }

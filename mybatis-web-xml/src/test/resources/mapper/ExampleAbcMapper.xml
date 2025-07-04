@@ -3,19 +3,18 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="work.guigen.projects.dao.ExampleAbcDao">
-
-    <resultMap id="userResultMap" type="work.guigen.projects.entity.ExampleAbc">
+    <resultMap id="exampleAbcResultMap" type="work.guigen.projects.entity.ExampleAbc">
         <id column="id" property="id"/>
         <result column="create_time" property="createTime"/>
         <result column="update_time" property="updateTime"/>
     </resultMap>
 
-    <select id="find" resultMap="userResultMap">
+    <select id="find" resultMap="exampleAbcResultMap">
         select *
         from example_abc
     </select>
 
-    <select id="getOne" resultMap="userResultMap">
+    <select id="getOne" resultMap="exampleAbcResultMap">
         select *
         from example_abc
         <where>
@@ -24,15 +23,9 @@
     </select>
 
     <insert id="save" keyProperty="id" keyColumn="id" useGeneratedKeys="true"
-            parameterType="work.guigen.projects.devops.entity.AppUser">
-        insert into user(name, username, email, passwd, source_type)
-        values (#{e.name}, #{e.username}, #{e.email}, #{e.passwd}, #{e.sourceType})
-    </insert>
-
-    <insert id="saveWithId" keyProperty="id" keyColumn="id" useGeneratedKeys="true"
             parameterType="work.guigen.projects.entity.ExampleAbc">
-        insert into example_abc(name, username, email, passwd, source_type)
-        values (#{e.name}, #{e.username}, #{e.email}, #{e.passwd}, #{e.sourceType})
+        insert into example_abc(create_time, update_time)
+        values (#{e.createTime}, #{e.updateTime})
     </insert>
 
 </mapper>

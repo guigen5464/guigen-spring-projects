@@ -2,6 +2,8 @@ package work.guigen.projects.xml.dtd;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import work.guigen.projects.xml.annotation.Serializer;
+import work.guigen.projects.xml.serializer.XmlDocumentSerializer;
 
 import java.util.List;
 
@@ -14,7 +16,8 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
-public class XmlDocument {
+@Serializer(serializer = XmlDocumentSerializer.class)
+public class XmlDocument implements SimpleSerializable {
     private Prolog prolog;
     private Element element;
     private List<Misc> miscList;

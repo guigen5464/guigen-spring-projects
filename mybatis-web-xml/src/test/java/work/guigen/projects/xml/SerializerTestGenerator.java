@@ -29,16 +29,13 @@ public class SerializerTestGenerator {
         String clazzSimpleName = clazz.getSimpleName();
         String clazzName = clazz.getName();
         // 处理serializer
-        String serializerSimpleName = null;
         String importSerializersCode;
         Serializer serializer = clazz.getAnnotation(Serializer.class);
         if (serializer != null) {
             Class<? extends BeanSerializer>[] serializerClasses = serializer.serializer();
             List<String> importSerializers = Arrays.stream(serializerClasses).map(serializerClass -> "import " + serializerClass.getName() + ";").toList();
             importSerializersCode = String.join("\n", importSerializers);
-            serializerSimpleName = getSerializerSimpleName(clazz);
         } else {
-            serializerSimpleName = clazz.getSimpleName() + "Serializer";
             importSerializersCode = "";
         }
 
@@ -50,7 +47,6 @@ public class SerializerTestGenerator {
         Map<String, String> initialValueMap = Map.of(
                 "clazzSimpleName", clazzSimpleName,
                 "clazzName", clazzName,
-                "serializerSimpleName", serializerSimpleName,
                 "serializerTestSimpleName", serializerTestSimpleName,
                 "serializerTestPackageName", serializerTestPackageName,
                 "helperPackageName", helperPackageName,
@@ -82,14 +78,6 @@ public class SerializerTestGenerator {
         new FileHelper().writeIntoFile(fileName, serializerFileCode);
     }
 
-    public String getSerializerSimpleName(Class<?> clazz) {
-        Serializer serializer = clazz.getAnnotation(Serializer.class);
-        if (serializer != null && serializer.serializer() != null && serializer.serializer().length != 0) {
-            return serializer.serializer()[0].getSimpleName();
-        }
-        return clazz.getSimpleName() + "Serializer";
-    }
-
     public String serializerTemplateCode = """
             package ${serializerTestPackageName};
 
@@ -100,7 +88,7 @@ public class SerializerTestGenerator {
                 @Test
                 public void test() {
                     ${createObjectCode}
-                    System.out.println(new ${serializerSimpleName}().serialize(value));
+                    System.out.println(value.serialize());
                 }
 
             }

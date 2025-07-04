@@ -1,9 +1,8 @@
 package work.guigen.projects.xml.serializer;
 
-import work.guigen.projects.xml.annotation.Serializer;
+import org.apache.commons.lang3.StringUtils;
 import work.guigen.projects.xml.dtd.Prolog;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
 public class PrologSerializer implements BeanSerializer {
@@ -11,7 +10,16 @@ public class PrologSerializer implements BeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);
-        return serializeField(((Prolog) bean).getXmlDecl());
+        StringBuilder builder = new StringBuilder();
+        String xmlDecl = serializeField(((Prolog) bean).getXmlDecl());
+        if (StringUtils.isNotBlank(xmlDecl)) {
+            builder.append(xmlDecl).append("\n");
+        }
+        String docTypeDecl = serializeField(((Prolog) bean).getDocTypeDecl());
+        if (StringUtils.isNotBlank(docTypeDecl)) {
+            builder.append(docTypeDecl).append("\n");
+        }
+        return builder.toString();
     }
 
     @Override

@@ -5,10 +5,12 @@ import lombok.NoArgsConstructor;
 import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.serializer.XmlDeclSerializer;
 
+import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
 @Serializer(serializer = XmlDeclSerializer.class)
-public class XmlDecl {
+public class XmlDecl implements SimpleSerializable {
     private String version;
     private String encoding;
 

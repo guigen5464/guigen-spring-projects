@@ -17,7 +17,7 @@ import work.guigen.projects.xml.serializer.PrologSerializer;
 @Data
 @NoArgsConstructor
 @Serializer(serializer = PrologSerializer.class)
-public class Prolog {
+public class Prolog implements SimpleSerializable {
     private XmlDecl xmlDecl;
     private DocTypeDecl docTypeDecl;
 
