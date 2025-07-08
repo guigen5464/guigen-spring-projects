@@ -1,4 +1,4 @@
-package work.guigen.projects.xml.mapper;
+package work.guigen.projects.xml.mapper.package_bak;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonProperty;

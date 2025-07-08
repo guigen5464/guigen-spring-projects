@@ -1,15 +1,12 @@
-package work.guigen.projects.xml.mapper;
+package work.guigen.projects.xml.mapper.package_bak;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRootName;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import lombok.Builder;
 import lombok.Data;
-import work.guigen.projects.xml.serializer.SqlActionSerializer;
 
 @Data
 @Builder
-@JsonSerialize(using = SqlActionSerializer.class)
 @JsonRootName("select")
 //@XStreamAlias("select")
 //@XStreamConverter(value = SimpleRawConverter.class, strings = {"content"})

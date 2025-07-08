@@ -1,4 +1,4 @@
-package work.guigen.projects.xml.mapper;
+package work.guigen.projects.xml.mapper.package_bak;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import lombok.AllArgsConstructor;
@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class IdResult {
+public class FieldResult {
     @JacksonXmlProperty(isAttribute = true)
     private String column;
     @JacksonXmlProperty(isAttribute = true)

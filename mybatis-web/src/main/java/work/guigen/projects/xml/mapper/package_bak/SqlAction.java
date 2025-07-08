@@ -1,4 +1,4 @@
-package work.guigen.projects.xml.mapper;
+package work.guigen.projects.xml.mapper.package_bak;
 
 public interface SqlAction {
 

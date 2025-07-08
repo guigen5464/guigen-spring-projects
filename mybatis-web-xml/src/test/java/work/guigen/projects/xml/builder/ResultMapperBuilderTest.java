@@ -1,15 +1,11 @@
 package work.guigen.projects.xml.builder;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 import work.guigen.projects.entity.ExampleAbc;
-import work.guigen.projects.xml.mapper.ResultMap;
 import work.guigen.util.CaseUtils;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
 
 /**
  * xstream

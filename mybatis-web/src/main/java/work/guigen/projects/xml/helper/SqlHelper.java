@@ -1,14 +1,6 @@
 package work.guigen.projects.xml.helper;
 
-import lombok.Getter;
-import lombok.Setter;
-import work.guigen.projects.configuration.MapperConfiguration;
-
 public class SqlHelper {
-    @Getter
-    @Setter
-    private MapperConfiguration mapperConfiguration = new MapperConfiguration();
-
 
     /**
      * 在sql语句每一行之间添加制表符

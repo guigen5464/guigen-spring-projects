@@ -1,4 +1,4 @@
-package work.guigen.projects.configuration;
+package work.guigen.projects.xml.properties.mybatis;
 
 import lombok.Data;
 

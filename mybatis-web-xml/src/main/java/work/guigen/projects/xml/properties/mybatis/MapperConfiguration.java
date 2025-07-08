@@ -1,7 +1,5 @@
 package work.guigen.projects.xml.properties.mybatis;
 
-import work.guigen.projects.configuration.MapperProperties;
-
 /**
  * 后续可能会改成使用spring starter注入的方式
  */
