@@ -4,7 +4,7 @@ import org.apache.commons.text.StringSubstitutor;
 import work.guigen.projects.util.PackageHelper;
 import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.dtd.mybatis.InsertElem;
-import work.guigen.projects.xml.generator.FileHelper;
+import work.guigen.projects.util.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 import work.guigen.projects.xml.serializer.BeanSerializer;
 

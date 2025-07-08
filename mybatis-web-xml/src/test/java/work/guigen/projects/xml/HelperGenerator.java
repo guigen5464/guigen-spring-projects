@@ -2,9 +2,8 @@ package work.guigen.projects.xml;
 
 import org.apache.commons.text.StringSubstitutor;
 import work.guigen.projects.util.PackageHelper;
-import work.guigen.projects.xml.dtd.*;
 import work.guigen.projects.xml.dtd.mybatis.*;
-import work.guigen.projects.xml.generator.FileHelper;
+import work.guigen.projects.util.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 
 import java.util.Map;

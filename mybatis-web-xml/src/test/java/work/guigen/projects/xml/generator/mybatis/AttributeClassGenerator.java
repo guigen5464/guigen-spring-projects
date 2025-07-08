@@ -2,7 +2,7 @@ package work.guigen.projects.xml.generator.mybatis;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.xml.generator.FileHelper;
+import work.guigen.projects.util.FileHelper;
 import work.guigen.projects.xml.generator.GeneratorHelper;
 
 import java.util.Map;

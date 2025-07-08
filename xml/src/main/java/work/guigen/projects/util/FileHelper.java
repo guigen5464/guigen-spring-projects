@@ -1,9 +1,12 @@
-package work.guigen.projects.xml.generator;
+package work.guigen.projects.util;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * 后续可能会移到公共模块
+ */
 public class FileHelper {
     /**
      * 创建新文件
