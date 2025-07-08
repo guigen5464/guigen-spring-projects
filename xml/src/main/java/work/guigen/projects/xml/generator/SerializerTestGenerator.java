@@ -1,11 +1,10 @@
-package work.guigen.projects.xml;
+package work.guigen.projects.xml.generator;
 
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.projects.annotation.Unstable;
+import work.guigen.projects.util.FileHelper;
 import work.guigen.projects.util.PackageHelper;
 import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.dtd.mybatis.InsertElem;
-import work.guigen.projects.util.FileHelper;
-import work.guigen.projects.xml.generator.GeneratorHelper;
 import work.guigen.projects.xml.serializer.BeanSerializer;
 
 import java.util.Arrays;
@@ -17,13 +16,10 @@ import java.util.Map;
 /**
  * 生成序列化测试类对应的代码
  * NOTE: 这个会覆盖原来的代码
+ * NOTE: 这个类主要用于方便生成代码。代码容易变动
  */
+@Unstable
 public class SerializerTestGenerator {
-    public static void main(String[] args) {
-        Class<?> clazz = InsertElem.class;
-        boolean createObjectByHelper = false;
-        new SerializerTestGenerator().generateClass(clazz, createObjectByHelper);
-    }
 
     public void generateClass(Class<?> clazz, boolean createObjectByHelper) {
         String clazzSimpleName = clazz.getSimpleName();

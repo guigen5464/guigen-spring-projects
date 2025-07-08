@@ -1,24 +1,21 @@
-package work.guigen.projects.xml;
+package work.guigen.projects.xml.generator;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.projects.annotation.Unstable;
 import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.annotation.generator.GeneratorFieldExclude;
-import work.guigen.projects.xml.dtd.*;
 
 import java.lang.reflect.Field;
 import java.util.Map;
 
 /**
  * 用来生成某个类的serializer的部分代码
+ * NOTE: 这个会覆盖原来的代码
+ * NOTE: 这个类主要用于方便生成代码。代码容易变动
  */
+@Unstable
 public class SerializerCodeGenerator {
-
-    public static void main(String[] args) {
-        // param to modify
-        Class<?> clazz = CharData.class;
-        new SerializerCodeGenerator().generateSerializerCode(clazz);
-    }
 
     public void generateSerializerCode(Class<?> clazz) {
         for (Field declaredField : clazz.getDeclaredFields()) {

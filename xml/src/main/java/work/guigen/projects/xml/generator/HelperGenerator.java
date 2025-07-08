@@ -1,22 +1,19 @@
-package work.guigen.projects.xml;
+package work.guigen.projects.xml.generator;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.util.PackageHelper;
-import work.guigen.projects.xml.dtd.mybatis.*;
+import work.guigen.projects.annotation.Unstable;
 import work.guigen.projects.util.FileHelper;
-import work.guigen.projects.xml.generator.GeneratorHelper;
+import work.guigen.projects.util.PackageHelper;
 
 import java.util.Map;
 
 /**
  * 生成序列化类对应的代码
  * NOTE: 这个会覆盖原来的代码
+ * NOTE: 这个类主要用于方便生成代码。代码容易变动
  */
+@Unstable
 public class HelperGenerator {
-    public static void main(String[] args) {
-        Class<?> clazz = IdElem.class;
-        new HelperGenerator().generateClass(clazz);
-    }
 
     public void generateClass(Class<?> clazz) {
         String clazzSimpleName = clazz.getSimpleName();

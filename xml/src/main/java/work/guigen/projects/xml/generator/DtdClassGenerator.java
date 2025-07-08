@@ -1,9 +1,8 @@
-package work.guigen.projects.xml;
+package work.guigen.projects.xml.generator;
 
-import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.projects.annotation.Unstable;
 import work.guigen.projects.util.FileHelper;
-import work.guigen.projects.xml.generator.GeneratorHelper;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -11,25 +10,10 @@ import java.util.Map;
 /**
  * 生成dtd类对应的代码
  * NOTE: 这个会覆盖原来的代码
+ * NOTE: 这个类主要用于方便生成代码。代码容易变动
  */
-public class   DtdClassGenerator {
-    public static void main(String[] args) {
-        // parameter to modify
-        String clazzSimpleName = StringUtils.capitalize("ResultField") + "Elem";
-        boolean isMybatis = true;
-//        String clazzSimpleName = "CharData";
-//        boolean isMybatis = false;
-        String comment = """
-                /**
-                 *
-                 */""";
-        String packageName = isMybatis ? "work.guigen.projects.xml.dtd.mybatis" : "work.guigen.projects.xml.dtd";
-//        String comment = """
-//                /**
-//                 * (markupdecl | DeclSep)*
-//                 */""";
-        new DtdClassGenerator().generateClass(clazzSimpleName, packageName, comment);
-    }
+@Unstable
+public class DtdClassGenerator {
 
     public void generateClass(String clazzSimpleName, String packageName, String comment) {
         String[] splitPackageName = packageName.split("\\.");
