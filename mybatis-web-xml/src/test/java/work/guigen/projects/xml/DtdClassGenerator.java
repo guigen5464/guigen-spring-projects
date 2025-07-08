@@ -12,7 +12,7 @@ import java.util.Map;
  * 生成dtd类对应的代码
  * NOTE: 这个会覆盖原来的代码
  */
-public class DtdClassGenerator {
+public class   DtdClassGenerator {
     public static void main(String[] args) {
         // parameter to modify
         String clazzSimpleName = StringUtils.capitalize("ResultField") + "Elem";
