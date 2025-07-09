@@ -1,15 +1,28 @@
 package work.guigen.projects.xml.generator;
 
 import io.micrometer.common.util.StringUtils;
+import lombok.Getter;
+import lombok.Setter;
+import work.guigen.projects.xml.generator.properties.XmlGeneratorConfiguration;
 
 import java.io.File;
 
 public class GeneratorHelper {
 
     /**
+     * 后续有可能会改成类似spring的单例方式
+     */
+    @Getter
+    @Setter
+    private static XmlGeneratorConfiguration xmlGeneratorConfiguration = new XmlGeneratorConfiguration();
+
+    /**
      * 获取serializer文件的相对（项目的）地址
      */
     public String getFileName(String packageName, String simpleName, boolean isMain) {
+        // 获取配置
+        String module = xmlGeneratorConfiguration.generatorProperties().getModule();
+        String pathSplitter = xmlGeneratorConfiguration.generatorProperties().getPathSplitter();
         // 获取当前项目的绝对路径
         File file = new File("");
         System.out.println(file.getAbsolutePath());
@@ -31,12 +44,5 @@ public class GeneratorHelper {
                 .append(".java");
         return builder.toString();
     }
-
-    public String module = "mybatis-web-xml";
-
-    /**
-     * windows用"\"作为文件路径的划分符
-     */
-    public String pathSplitter = "\\";
 
 }
