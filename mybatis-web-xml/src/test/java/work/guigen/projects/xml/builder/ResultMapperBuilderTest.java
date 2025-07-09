@@ -2,7 +2,7 @@ package work.guigen.projects.xml.builder;
 
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
-import work.guigen.projects.entity.ExampleAbc;
+import work.guigen.projects.entity.ExampleB;
 import work.guigen.util.CaseUtils;
 
 import java.lang.reflect.Field;
@@ -16,7 +16,7 @@ public class ResultMapperBuilderTest {
 
     @Test
     public void test() {
-        Class<?> clazz = ExampleAbc.class;
+        Class<?> clazz = ExampleB.class;
         String typeName = clazz.getName();
         // type
         System.out.println(typeName);

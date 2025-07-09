@@ -1,7 +1,7 @@
 package work.guigen.projects.xml.helper.mybatis;
 
 import org.junit.jupiter.api.Test;
-import work.guigen.projects.entity.ExampleAbc;
+import work.guigen.projects.entity.ExampleB;
 
 public class MybatisXmlDocumentHelperTest {
     @Test
@@ -16,7 +16,7 @@ public class MybatisXmlDocumentHelperTest {
 
     @Test
     public void testRecognize() {
-        System.out.println(new MybatisXmlDocumentHelper().recognize(ExampleAbc.class).serialize());
+        System.out.println(new MybatisXmlDocumentHelper().recognize(ExampleB.class).serialize());
     }
 
 }

@@ -1,7 +1,7 @@
 package work.guigen.projects.xml.serializer.mybatis;
 
 import org.junit.jupiter.api.Test;
-import work.guigen.projects.entity.ExampleAbc;
+import work.guigen.projects.entity.ExampleB;
 import work.guigen.projects.xml.dtd.Content;
 import work.guigen.projects.xml.dtd.ContentElement;
 import work.guigen.projects.xml.dtd.mybatis.IdElem;
@@ -15,8 +15,8 @@ import java.util.List;
 public class ResultMapElemSerializerTest {
     @Test
     public void testCreate() {
-//        ResultMapElem value = new ResultMapElem("userResultMap", "work.guigen.projects.entity.ExampleAbc");
-        ResultMapElem value = new ResultMapElemHelper().create("userResultMap", ExampleAbc.class);
+//        ResultMapElem value = new ResultMapElem("userResultMap", "work.guigen.projects.entity.ExampleB");
+        ResultMapElem value = new ResultMapElemHelper().create("userResultMap", ExampleB.class);
 //        System.out.println(new ElementSerializer().serialize(value));
         value.setContent(new Content(
                 List.of(
@@ -29,7 +29,7 @@ public class ResultMapElemSerializerTest {
 
     @Test
     public void testRecognize() {
-        ResultMapElem value = new ResultMapElemHelper().recognize(ExampleAbc.class);
+        ResultMapElem value = new ResultMapElemHelper().recognize(ExampleB.class);
 //        System.out.println(value);
         System.out.println(new ElementSerializer().serialize(value));
     }

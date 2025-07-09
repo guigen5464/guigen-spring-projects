@@ -19,7 +19,7 @@ public class ContentSerializerTest {
                                 new STag("resultMap",
                                         List.of(
                                                 new IdAttribute("userResultMap"),
-                                                new TypeAttribute("work.guigen.projects.entity.ExampleAbc"))
+                                                new TypeAttribute("work.guigen.projects.entity.ExampleB"))
                                 ), null)
                                 .withETag()))
                 );
@@ -34,7 +34,7 @@ public class ContentSerializerTest {
                                 new STag("resultMap",
                                         List.of(
                                                 new IdAttribute("userResultMap"),
-                                                new TypeAttribute("work.guigen.projects.entity.ExampleAbc"))
+                                                new TypeAttribute("work.guigen.projects.entity.ExampleB"))
                                 ), null)
                                 .withETag()))
                 );

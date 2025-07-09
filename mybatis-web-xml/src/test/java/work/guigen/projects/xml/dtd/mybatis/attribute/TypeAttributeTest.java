@@ -8,7 +8,7 @@ import java.lang.reflect.InvocationTargetException;
 public class TypeAttributeTest {
     @Test
     public void test() throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
-        TypeAttribute value = new TypeAttribute("work.guigen.projects.entity.ExampleAbc");
+        TypeAttribute value = new TypeAttribute("work.guigen.projects.entity.ExampleB");
         System.out.println(new AttributeSerializer().serialize(value));
     }
 

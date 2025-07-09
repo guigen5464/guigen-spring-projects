@@ -13,7 +13,7 @@ public class STagSerializerTest {
         System.out.println(new STagSerializer().serialize(value));
         System.out.println(new STagSerializer().serialize(
                 new STag("mapper", List.of(
-                        new NamespaceAttribute("work.guigen.projects.dao.ExampleAbcDao")
+                        new NamespaceAttribute("work.guigen.projects.dao.ExampleBDao")
                 ))
         ));
     }

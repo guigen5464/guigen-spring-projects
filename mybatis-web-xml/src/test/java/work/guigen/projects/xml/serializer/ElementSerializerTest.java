@@ -11,7 +11,7 @@ public class ElementSerializerTest {
     @Test
     public void test() {
         Element value = new Element(new STag("mapper", List.of(
-                new NamespaceAttribute("work.guigen.projects.dao.ExampleAbcDao")
+                new NamespaceAttribute("work.guigen.projects.dao.ExampleBDao")
         )), null, null);
         System.out.println(new ElementSerializer().serialize(value));
     }
