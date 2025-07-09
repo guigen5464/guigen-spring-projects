@@ -10,6 +10,7 @@ import java.io.IOException;
 public class FileHelper {
     /**
      * 创建新文件
+     * TODO 改成log打印方式
      *
      * @param fileName 完整文件名，包含路径
      */
@@ -17,7 +18,11 @@ public class FileHelper {
         File file = new File(fileName);
         if (!file.exists()) {
             try {
-                // FIXME 这里要先创建文件所在的文件夹
+                // 创建父级目录
+                if (!file.getParentFile().exists()) {
+                    file.getParentFile().mkdirs();
+                }
+//                System.out.println("要创建的文件路径是:" + fileName);
                 file.createNewFile();
             } catch (IOException e) {
                 throw new RuntimeException(e);

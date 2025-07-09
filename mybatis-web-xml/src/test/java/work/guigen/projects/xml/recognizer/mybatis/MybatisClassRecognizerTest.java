@@ -15,7 +15,7 @@ public class MybatisClassRecognizerTest {
     public void testCreateMapperFile() {
         String relativeParentPath = "src\\test\\resources\\mapper";
         String filePath = new MybatisClassRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
-        new MybatisClassRecognizer().createMapperFile(ExampleB.class, filePath);
+        new MybatisClassRecognizer().createMapperFileByAbsolutePath(ExampleB.class, filePath);
     }
 
     @Test
