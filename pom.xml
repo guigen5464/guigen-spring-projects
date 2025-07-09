@@ -10,7 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>mybatis-web</module>
-        <module>mybatis-web-example</module>
+        <module>mybatis-example</module>
         <module>mybatis-web-xml</module>
         <module>mybatis-web-xml-example</module>
         <module>xml</module>

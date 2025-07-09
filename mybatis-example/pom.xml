@@ -9,8 +9,7 @@
         <version>1.0.0</version>
     </parent>
 
-    <groupId>work.guigen.projects</groupId>
-    <artifactId>mybatis-web-example</artifactId>
+    <artifactId>mybatis-example</artifactId>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
