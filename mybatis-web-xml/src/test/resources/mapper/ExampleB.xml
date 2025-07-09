@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="work.guigen.projects.dao.ExampleBDao">
+	<resultMap id="exampleBResultMap" type="work.guigen.projects.entity.ExampleB">
+		<id column="id" property="id"/>
+		<result column="create_time" property="createTime"/>
+		<result column="update_time" property="updateTime"/>
+	</resultMap>
+
+	<select id="find" resultMap="exampleBResultMap">
+		select *
+		from example_b
+	</select>
+
+	<select id="getOne" resultMap="exampleBResultMap">
+		select *
+		from example_b
+		<where>
+		    id = #{id}
+		</where>
+	</select>
+
+	<insert id="save" keyProperty="id" keyColumn="id" useGeneratedKeys="true" 
+			parameterType="work.guigen.projects.entity.ExampleB">
+		insert into example_b(create_time, update_time)
+		values (#{e.createTime}, #{e.updateTime})
+	</insert>
+
+</mapper>

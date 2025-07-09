@@ -12,6 +12,13 @@ import java.util.List;
 
 public class MybatisClassRecognizerTest {
     @Test
+    public void testCreateMapperFile() {
+        String relativeParentPath = "src\\test\\resources\\mapper";
+        String filePath = new MybatisClassRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
+        new MybatisClassRecognizer().createMapperFile(ExampleB.class, filePath);
+    }
+
+    @Test
     public void testRecognizeIdElem() {
         IdElem idElem = new IdElemHelper().recognizeIdElem(ExampleB.class);
 //        System.out.println(idElem);
