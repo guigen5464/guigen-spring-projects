@@ -3,8 +3,9 @@ package work.guigen.projects.xml.generator.mybatis;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.util.FileHelper;
-import work.guigen.projects.xml.generator.GeneratorHelper;
+import work.guigen.io.code.XmlGeneratorConfiguration;
+import work.guigen.util.FileHelper;
+import work.guigen.io.code.GeneratorHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -108,6 +109,7 @@ public class SqlElemGenerator {
         // 打印要生成的serializer文件的代码
 //        System.out.println(fileCode);
 
+        GeneratorHelper.setGeneratorConfiguration(new XmlGeneratorConfiguration());
         String fileName = new GeneratorHelper().getFileName(packageName, clazzSimpleName, true);
         System.out.println(fileName);
 

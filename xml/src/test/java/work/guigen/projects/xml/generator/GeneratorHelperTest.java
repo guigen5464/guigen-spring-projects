@@ -2,7 +2,7 @@ package work.guigen.projects.xml.generator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import work.guigen.projects.util.PackageHelper;
+import work.guigen.util.PackageHelper;
 import work.guigen.projects.xml.dtd.Element;
 
 public class GeneratorHelperTest {

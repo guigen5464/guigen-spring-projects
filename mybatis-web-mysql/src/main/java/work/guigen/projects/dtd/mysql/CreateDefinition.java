@@ -17,4 +17,10 @@ public class CreateDefinition {
         this.colName = colName;
         this.columnDefinition = columnDefinition;
     }
+
+    /**
+     * 生成创建表格sql语句中，表名的默认长度（最短长度，包含空格等）
+     */
+    private Integer colNameLength = 20;
+
 }

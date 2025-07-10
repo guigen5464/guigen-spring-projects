@@ -1,9 +1,11 @@
 package work.guigen.projects.xml.generator;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.annotation.Unstable;
-import work.guigen.projects.util.FileHelper;
-import work.guigen.projects.util.PackageHelper;
+import work.guigen.annotation.Unstable;
+import work.guigen.io.code.GeneratorHelper;
+import work.guigen.io.code.XmlGeneratorConfiguration;
+import work.guigen.util.FileHelper;
+import work.guigen.util.PackageHelper;
 
 import java.util.Map;
 
@@ -32,6 +34,7 @@ public class HelperGenerator {
 //        System.out.println(fileCode);
 
 
+        GeneratorHelper.setGeneratorConfiguration(new XmlGeneratorConfiguration());
         String fileName = new GeneratorHelper().getFileName(helperPackageName, helperSimpleName, true);
 
         System.out.println(fileName);

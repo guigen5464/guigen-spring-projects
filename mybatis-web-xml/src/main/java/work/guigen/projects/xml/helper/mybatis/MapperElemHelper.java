@@ -3,7 +3,7 @@ package work.guigen.projects.xml.helper.mybatis;
 import io.micrometer.common.util.StringUtils;
 import lombok.Getter;
 import lombok.Setter;
-import work.guigen.projects.util.PackageHelper;
+import work.guigen.util.PackageHelper;
 import work.guigen.projects.xml.dtd.mybatis.InsertElem;
 import work.guigen.projects.xml.dtd.mybatis.MapperElem;
 import work.guigen.projects.xml.dtd.mybatis.ResultMapElem;

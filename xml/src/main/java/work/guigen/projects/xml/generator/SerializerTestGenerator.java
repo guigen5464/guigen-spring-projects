@@ -3,9 +3,11 @@ package work.guigen.projects.xml.generator;
 import org.apache.commons.text.StringSubstitutor;
 import work.guigen.io.BaseSerializer;
 import work.guigen.io.Serializer;
-import work.guigen.projects.annotation.Unstable;
-import work.guigen.projects.util.FileHelper;
-import work.guigen.projects.util.PackageHelper;
+import work.guigen.annotation.Unstable;
+import work.guigen.io.code.GeneratorHelper;
+import work.guigen.io.code.XmlGeneratorConfiguration;
+import work.guigen.util.FileHelper;
+import work.guigen.util.PackageHelper;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -67,6 +69,8 @@ public class SerializerTestGenerator {
 //        System.out.println(serializerFileCode);
 
 
+        // 这里其实应该创建一个新的configuration
+        GeneratorHelper.setGeneratorConfiguration(new XmlGeneratorConfiguration());
         String fileName = new GeneratorHelper().getFileName(serializerTestPackageName, serializerTestSimpleName, false);
         System.out.println(fileName);
 

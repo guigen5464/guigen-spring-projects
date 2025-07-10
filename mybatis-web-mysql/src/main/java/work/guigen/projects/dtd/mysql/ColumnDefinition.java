@@ -17,7 +17,7 @@ public class ColumnDefinition {
      *     bigint(20)
      *     tinyint
      * </pre>
-     *
+     * <p>
      * 后续可能改成Enum的返回方式
      */
     private String dataType;
@@ -35,5 +35,6 @@ public class ColumnDefinition {
     public ColumnDefinition(String dataType) {
         this.dataType = dataType;
     }
+
 
 }

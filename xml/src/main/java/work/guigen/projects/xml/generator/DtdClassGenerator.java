@@ -1,8 +1,9 @@
 package work.guigen.projects.xml.generator;
 
 import org.apache.commons.text.StringSubstitutor;
-import work.guigen.projects.annotation.Unstable;
-import work.guigen.projects.util.FileHelper;
+import work.guigen.annotation.Unstable;
+import work.guigen.io.code.GeneratorHelper;
+import work.guigen.util.FileHelper;
 
 import java.util.Arrays;
 import java.util.Map;

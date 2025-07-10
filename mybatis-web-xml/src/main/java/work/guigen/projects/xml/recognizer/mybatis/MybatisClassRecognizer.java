@@ -1,7 +1,7 @@
 package work.guigen.projects.xml.recognizer.mybatis;
 
 import org.apache.commons.lang3.StringUtils;
-import work.guigen.projects.util.FileHelper;
+import work.guigen.util.FileHelper;
 import work.guigen.projects.xml.dtd.XmlDocument;
 import work.guigen.projects.xml.helper.mybatis.MybatisXmlDocumentHelper;
 
