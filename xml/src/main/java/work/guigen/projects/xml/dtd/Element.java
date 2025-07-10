@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import work.guigen.io.Serializer;
+import work.guigen.io.SimpleSerializable;
 import work.guigen.projects.xml.serializer.ElementSerializer;
 
 import java.lang.reflect.InvocationTargetException;

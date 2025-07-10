@@ -2,11 +2,15 @@ package work.guigen.projects.dtd.mysql;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import work.guigen.io.Serializer;
+import work.guigen.io.SimpleSerializable;
+import work.guigen.projects.serializer.mysql.ColumnDefinitionSerializer;
 
 @Data
 @NoArgsConstructor
+@Serializer(serializer = ColumnDefinitionSerializer.class)
 //@Unstable
-public class ColumnDefinition {
+public class ColumnDefinition implements SimpleSerializable {
     /**
      * 示例:
      * <pre>

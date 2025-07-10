@@ -1,4 +1,4 @@
-package work.guigen.projects.serializer.mysql;
+package work.guigen.projects;
 
 import work.guigen.io.code.GeneratorHelper;
 import work.guigen.io.code.SerializerGenerator;
@@ -8,8 +8,9 @@ import work.guigen.projects.generator.MysqlGeneratorConfiguration;
 public class MysqlSerializerGenerator {
 
     public static void main(String[] args) {
-        GeneratorHelper.setGeneratorConfiguration(new MysqlGeneratorConfiguration());
         Class<?> clazz = CreateDefinition.class;
+
+        GeneratorHelper.setGeneratorConfiguration(new MysqlGeneratorConfiguration());
         new SerializerGenerator("dtd").generateClass(clazz);
     }
 

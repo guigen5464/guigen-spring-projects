@@ -3,9 +3,8 @@ package work.guigen.projects.xml.dtd;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import work.guigen.io.Serializer;
+import work.guigen.io.SimpleSerializable;
 import work.guigen.projects.xml.serializer.XmlDeclSerializer;
-
-import java.io.Serializable;
 
 @Data
 @NoArgsConstructor

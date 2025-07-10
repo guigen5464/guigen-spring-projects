@@ -3,6 +3,7 @@ package work.guigen.projects.dtd.mysql;
 import lombok.Data;
 import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.io.Serializer;
+import work.guigen.io.SimpleSerializable;
 
 import java.util.List;
 
@@ -11,7 +12,7 @@ import java.util.List;
  */
 @Data
 @Serializer(serializer = DefaultBeanSerializer.class)
-public class CreateTable {
+public class CreateTable implements SimpleSerializable {
     /**
      * 是否存在
      */
