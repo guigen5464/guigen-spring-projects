@@ -1,4 +1,4 @@
-package work.guigen.projects.xml.annotation.mybatis;
+package work.guigen.projects.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

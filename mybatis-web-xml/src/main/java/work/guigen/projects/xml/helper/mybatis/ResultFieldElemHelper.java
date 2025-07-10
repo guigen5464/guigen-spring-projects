@@ -2,7 +2,7 @@ package work.guigen.projects.xml.helper.mybatis;
 
 import work.guigen.projects.annotation.MapperExclude;
 import work.guigen.projects.annotation.MapperInclude;
-import work.guigen.projects.xml.annotation.mybatis.MapperClass;
+import work.guigen.projects.annotation.MapperClass;
 import work.guigen.projects.xml.dtd.mybatis.IdElem;
 import work.guigen.util.CaseUtils;
 

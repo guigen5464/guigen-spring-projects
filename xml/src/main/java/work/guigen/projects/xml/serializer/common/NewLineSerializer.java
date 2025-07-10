@@ -1,10 +1,11 @@
 package work.guigen.projects.xml.serializer.common;
 
-import work.guigen.projects.xml.serializer.BeanSerializer;
+
+import work.guigen.io.DefaultBeanSerializer;
 
 import java.util.List;
 
-public class NewLineSerializer implements BeanSerializer {
+public class NewLineSerializer implements DefaultBeanSerializer {
     /**
      * 在原来的结果后面添加换行
      */

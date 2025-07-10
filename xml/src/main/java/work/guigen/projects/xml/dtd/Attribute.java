@@ -3,7 +3,7 @@ package work.guigen.projects.xml.dtd;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import work.guigen.projects.xml.annotation.Serializer;
+import work.guigen.io.Serializer;
 import work.guigen.projects.xml.serializer.AttributeSerializer;
 
 /**

@@ -1,7 +1,7 @@
 package work.guigen.projects.xml.dtd.mybatis.attribute;
 
 import org.junit.jupiter.api.Test;
-import work.guigen.projects.xml.annotation.Serializer;
+import work.guigen.io.Serializer;
 
 import java.lang.reflect.InvocationTargetException;
 

@@ -6,7 +6,7 @@
     <parent>
         <groupId>work.guigen.projects</groupId>
         <artifactId>guigen-spring-projects</artifactId>
-        <version>1.0.0</version>
+        <version>1.0.1</version>
     </parent>
 
     <artifactId>mybatis-web</artifactId>

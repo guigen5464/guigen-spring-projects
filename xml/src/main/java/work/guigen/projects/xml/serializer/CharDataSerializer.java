@@ -1,11 +1,12 @@
 package work.guigen.projects.xml.serializer;
 
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.CharData;
 import work.guigen.projects.xml.serializer.util.PrettyPrintHelper;
 
 import java.util.List;
 
-public class CharDataSerializer implements BeanSerializer {
+public class CharDataSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);

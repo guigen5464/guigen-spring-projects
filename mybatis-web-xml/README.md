@@ -1,3 +1,10 @@
+# 
+
+## 功能
+
+根据class生成mybatis mapper文件
+
+## 参考
 
 + xml文件结构（包括dtd）
   + https://www.w3.org/TR/xml/

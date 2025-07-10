@@ -1,10 +1,11 @@
 package work.guigen.projects.xml.serializer;
 
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.ExternalID;
 
 import java.util.List;
 
-public class ExternalIDSerializer implements BeanSerializer {
+public class ExternalIDSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);

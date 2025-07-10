@@ -1,11 +1,12 @@
 package work.guigen.projects.xml.serializer;
 
 import org.apache.commons.lang3.StringUtils;
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.Prolog;
 
 import java.util.List;
 
-public class PrologSerializer implements BeanSerializer {
+public class PrologSerializer implements DefaultBeanSerializer {
 
     @Override
     public String serialize(Object bean) {

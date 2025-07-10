@@ -1,7 +1,8 @@
 package work.guigen.projects.xml.dtd;
 
-import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.serializer.BeanSerializer;
+
+import work.guigen.io.BaseSerializer;
+import work.guigen.io.Serializer;
 
 import java.lang.reflect.InvocationTargetException;
 
@@ -11,10 +12,10 @@ public interface SimpleSerializable {
         Serializer serializer = this.getClass().getAnnotation(Serializer.class);
         if (serializer != null) {
             try {
-                Class<? extends BeanSerializer>[] valueSerializerClasses = serializer.serializer();
+                Class<? extends BaseSerializer>[] valueSerializerClasses = serializer.serializer();
                 StringBuilder builder = new StringBuilder();
-                for (Class<? extends BeanSerializer> valueSerializerClass : valueSerializerClasses) {
-                    BeanSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
+                for (Class<? extends BaseSerializer> valueSerializerClass : valueSerializerClasses) {
+                    BaseSerializer valueSerializer = valueSerializerClass.getDeclaredConstructor().newInstance();
                     builder.append(valueSerializer.serialize(this));
                 }
                 return builder.toString();

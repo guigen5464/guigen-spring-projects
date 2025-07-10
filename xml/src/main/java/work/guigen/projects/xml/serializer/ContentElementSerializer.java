@@ -1,10 +1,11 @@
 package work.guigen.projects.xml.serializer;
 
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.ContentElement;
 
 import java.util.List;
 
-public class ContentElementSerializer implements BeanSerializer {
+public class ContentElementSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);

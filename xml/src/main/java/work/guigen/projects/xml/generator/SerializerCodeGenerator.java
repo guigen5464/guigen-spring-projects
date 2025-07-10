@@ -2,8 +2,8 @@ package work.guigen.projects.xml.generator;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.io.Serializer;
 import work.guigen.projects.annotation.Unstable;
-import work.guigen.projects.xml.annotation.Serializer;
 import work.guigen.projects.xml.annotation.generator.GeneratorFieldExclude;
 
 import java.lang.reflect.Field;

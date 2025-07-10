@@ -1,12 +1,13 @@
 package work.guigen.projects.xml.serializer;
 
 import org.apache.commons.collections4.CollectionUtils;
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.Attribute;
 import work.guigen.projects.xml.dtd.EmptyElemTag;
 
 import java.util.List;
 
-public class EmptyElemTagSerializer implements BeanSerializer {
+public class EmptyElemTagSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);

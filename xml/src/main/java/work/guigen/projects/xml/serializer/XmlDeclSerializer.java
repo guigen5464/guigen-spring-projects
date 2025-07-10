@@ -1,10 +1,11 @@
 package work.guigen.projects.xml.serializer;
 
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.XmlDecl;
 
 import java.util.List;
 
-public class XmlDeclSerializer implements BeanSerializer {
+public class XmlDeclSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);

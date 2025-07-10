@@ -1,11 +1,11 @@
 package work.guigen.projects.xml.generator;
 
 import org.apache.commons.text.StringSubstitutor;
+import work.guigen.io.BaseSerializer;
+import work.guigen.io.Serializer;
 import work.guigen.projects.annotation.Unstable;
 import work.guigen.projects.util.FileHelper;
 import work.guigen.projects.util.PackageHelper;
-import work.guigen.projects.xml.annotation.Serializer;
-import work.guigen.projects.xml.serializer.BeanSerializer;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -28,7 +28,7 @@ public class SerializerTestGenerator {
         String importSerializersCode;
         Serializer serializer = clazz.getAnnotation(Serializer.class);
         if (serializer != null) {
-            Class<? extends BeanSerializer>[] serializerClasses = serializer.serializer();
+            Class<? extends BaseSerializer>[] serializerClasses = serializer.serializer();
             List<String> importSerializers = Arrays.stream(serializerClasses).map(serializerClass -> "import " + serializerClass.getName() + ";").toList();
             importSerializersCode = String.join("\n", importSerializers);
         } else {

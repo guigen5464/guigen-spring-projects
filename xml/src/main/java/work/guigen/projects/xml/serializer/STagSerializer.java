@@ -1,12 +1,13 @@
 package work.guigen.projects.xml.serializer;
 
 import org.apache.commons.collections4.CollectionUtils;
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.Attribute;
 import work.guigen.projects.xml.dtd.STag;
 
 import java.util.List;
 
-public class STagSerializer implements BeanSerializer {
+public class STagSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);

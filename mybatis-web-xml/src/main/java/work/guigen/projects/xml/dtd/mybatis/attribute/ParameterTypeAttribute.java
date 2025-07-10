@@ -3,7 +3,7 @@ package work.guigen.projects.xml.dtd.mybatis.attribute;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import work.guigen.projects.xml.annotation.Serializer;
+import work.guigen.io.Serializer;
 import work.guigen.projects.xml.dtd.Attribute;
 import work.guigen.projects.xml.serializer.AttributeSerializer;
 import work.guigen.projects.xml.serializer.mybatis.MybatisAttributeNewLineSerializer;

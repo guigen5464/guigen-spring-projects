@@ -1,12 +1,12 @@
 package work.guigen.projects.xml.serializer;
 
+import work.guigen.io.DefaultBeanSerializer;
 import work.guigen.projects.xml.dtd.Content;
 import work.guigen.projects.xml.dtd.ContentElement;
-import work.guigen.projects.xml.serializer.util.PrettyPrintHelper;
 
 import java.util.List;
 
-public class ContentSerializer implements BeanSerializer {
+public class ContentSerializer implements DefaultBeanSerializer {
     @Override
     public String serialize(Object bean) {
         checkClass(bean);
