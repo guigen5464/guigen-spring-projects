@@ -1,7 +1,7 @@
 package work.guigen.projects.xml;
 
 import work.guigen.projects.xml.dtd.CharData;
-import work.guigen.projects.xml.generator.SerializerCodeGenerator;
+import work.guigen.io.code.SerializerCodeGenerator;
 
 public class SerializerCodeGeneratorMain {
 
