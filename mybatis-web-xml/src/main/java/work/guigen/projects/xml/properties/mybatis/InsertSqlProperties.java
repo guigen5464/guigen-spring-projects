@@ -10,5 +10,8 @@ public class InsertSqlProperties {
     private String saveSql = """
             insert into ${tableName}(${insertColumns})
             values (${insertValues})""";
+    private String saveWithIdSql = """
+            insert into ${tableName}(${insertColumns})
+            values (${insertValues})""";
 
 }

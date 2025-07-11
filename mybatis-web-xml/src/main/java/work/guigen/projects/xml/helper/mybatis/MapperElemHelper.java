@@ -3,12 +3,12 @@ package work.guigen.projects.xml.helper.mybatis;
 import io.micrometer.common.util.StringUtils;
 import lombok.Getter;
 import lombok.Setter;
-import work.guigen.util.PackageHelper;
 import work.guigen.projects.xml.dtd.mybatis.InsertElem;
 import work.guigen.projects.xml.dtd.mybatis.MapperElem;
 import work.guigen.projects.xml.dtd.mybatis.ResultMapElem;
 import work.guigen.projects.xml.dtd.mybatis.SelectElem;
 import work.guigen.util.CaseUtils;
+import work.guigen.util.PackageHelper;
 
 public class MapperElemHelper {
 
@@ -30,6 +30,8 @@ public class MapperElemHelper {
         // insert
         InsertElem saveElem = new InsertElemHelper().recognizeSave(clazz);
         mapperElem.addInsert(saveElem);
+        InsertElem saveWithIdElem = new InsertElemHelper().recognizeSaveWithId(clazz);
+        mapperElem.addInsert(saveWithIdElem);
         return mapperElem;
     }
 

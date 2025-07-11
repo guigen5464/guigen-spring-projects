@@ -26,19 +26,4 @@ public class ResultElemHelper extends ResultFieldElemHelper {
         return recognizeResultElemsByFields(resultFields);
     }
 
-    public List<ResultElem> recognizeResultElemsByFields(List<Field> fields) {
-        return fields.stream()
-                .filter(field -> !field.isAnnotationPresent(MapperInclude.class)
-                        || !field.getAnnotation(MapperInclude.class).isId())
-                .map(this::constructResultElem).toList();
-    }
-    /**
-     * 根据field构建 ResultElem
-     */
-    public ResultElem constructResultElem(Field field) {
-        String column = CaseUtils.camelToSnake(field.getName());
-        String property = field.getName();
-        return new ResultElem(column, property);
-    }
-
 }

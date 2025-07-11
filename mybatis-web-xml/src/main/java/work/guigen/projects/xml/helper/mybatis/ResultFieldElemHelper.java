@@ -1,9 +1,11 @@
 package work.guigen.projects.xml.helper.mybatis;
 
+import work.guigen.projects.annotation.MapperClass;
 import work.guigen.projects.annotation.MapperExclude;
 import work.guigen.projects.annotation.MapperInclude;
-import work.guigen.projects.annotation.MapperClass;
 import work.guigen.projects.xml.dtd.mybatis.IdElem;
+import work.guigen.projects.xml.dtd.mybatis.ResultElem;
+import work.guigen.projects.xml.dtd.mybatis.ResultFieldElem;
 import work.guigen.util.CaseUtils;
 
 import java.lang.reflect.Field;
@@ -51,6 +53,37 @@ public class ResultFieldElemHelper {
         // 驼峰命名法转下划线命名法（也叫蛇形命名法）
         String column = CaseUtils.camelToSnake(field.getName());
         return new IdElem(column, property);
+    }
+
+
+    public List<ResultElem> recognizeResultElemsByFields(List<Field> fields) {
+        return fields.stream()
+                .filter(field -> !field.isAnnotationPresent(MapperInclude.class)
+                        || !field.getAnnotation(MapperInclude.class).isId())
+                .map(this::constructResultElem).toList();
+    }
+
+    /**
+     * 根据field构建 ResultElem
+     */
+    public ResultElem constructResultElem(Field field) {
+        String column = CaseUtils.camelToSnake(field.getName());
+        String property = field.getName();
+        return new ResultElem(column, property);
+    }
+
+
+    public List<ResultFieldElem> recognizeIdElemAndResultElems(List<Field> fields) {
+        List<ResultFieldElem> list = new ArrayList<>();
+        for (Field field : fields) {
+            if (field.isAnnotationPresent(MapperInclude.class)
+                    && field.getAnnotation(MapperInclude.class).isId()) {
+                list.add(constructIdElem(field));
+            } else {
+                list.add(constructResultElem(field));
+            }
+        }
+        return list;
     }
 
 }

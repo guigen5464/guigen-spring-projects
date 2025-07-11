@@ -28,4 +28,10 @@
 		values (#{e.createTime}, #{e.updateTime})
 	</insert>
 
+	<insert id="saveWithId" keyProperty="id" keyColumn="id" useGeneratedKeys="true"
+			parameterType="work.guigen.projects.entity.ExampleB">
+		insert into example_b(create_time, update_time)
+		values (#{e.createTime}, #{e.updateTime})
+	</insert>
+
 </mapper>
