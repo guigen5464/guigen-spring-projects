@@ -74,7 +74,7 @@ public class CreateTableSqlRecognizer {
      * <pre>
      * Long             bigint
      * Integer          bigint
-     * String           varchar
+     * String           varchar(255)
      * java.util.Date   timestamp
      * Boolean          tinyint
      * </pre>
@@ -89,7 +89,7 @@ public class CreateTableSqlRecognizer {
         } else if (fieldClazz == Integer.class) {
             columnDefinition = new ColumnDefinition("bigint");
         } else if (fieldClazz == String.class) {
-            columnDefinition = new ColumnDefinition("varchar");
+            columnDefinition = new ColumnDefinition("varchar(255)");
         } else if (fieldClazz == Date.class) {
             columnDefinition = new ColumnDefinition("timestamp");
         } else if (fieldClazz == Boolean.class) {

@@ -14,7 +14,6 @@ public class ColumnDefinition implements SimpleSerializable {
     /**
      * 示例:
      * <pre>
-     *     varchar
      *     varchar(255)
      *     varchar(65535)
      *     bigint

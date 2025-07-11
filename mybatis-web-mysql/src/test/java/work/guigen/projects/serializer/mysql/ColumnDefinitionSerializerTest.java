@@ -7,7 +7,7 @@ public class ColumnDefinitionSerializerTest {
     @Test
     public void test1() {
         ColumnDefinition value = new ColumnDefinition();
-        value.setDataType("varchar");
+        value.setDataType("varchar(255)");
         value.setNotNull(true);
         value.setPrimaryKey(true);
         value.setAutoIncrement(true);

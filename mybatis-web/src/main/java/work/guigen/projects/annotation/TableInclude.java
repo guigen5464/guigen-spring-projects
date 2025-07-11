@@ -10,7 +10,7 @@ import java.lang.annotation.Target;
  * <pre>
  * Long             bigint
  * Integer          bigint
- * String           varchar
+ * String           varchar(255)
  * java.util.Date   timestamp
  * Boolean          tinyint
  * </pre>

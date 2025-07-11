@@ -10,7 +10,7 @@ public class CreateDefinitionSerializerTest {
         CreateDefinition value = new CreateDefinition();
 
         ColumnDefinition column = new ColumnDefinition();
-        column.setDataType("varchar");
+        column.setDataType("varchar(255)");
         column.setNotNull(true);
         column.setPrimaryKey(true);
         column.setAutoIncrement(true);
