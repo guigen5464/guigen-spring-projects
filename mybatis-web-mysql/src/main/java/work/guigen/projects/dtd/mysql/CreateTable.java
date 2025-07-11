@@ -16,7 +16,7 @@ public class CreateTable implements SimpleSerializable {
     /**
      * 是否存在
      */
-    private Boolean ifNotExist;
+    private Boolean ifNotExists;
     /**
      * 表格名字
      */

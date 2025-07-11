@@ -13,7 +13,7 @@ public class CreateTableSerializer implements DefaultBeanSerializer {
         CreateTable value = (CreateTable) bean;
         StringBuilder builder = new StringBuilder();
         builder.append("create table");
-        if (value.getIfNotExist() != null && value.getIfNotExist()) {
+        if (value.getIfNotExists() != null && value.getIfNotExists()) {
             builder.append(" if not exists");
         }
         builder.append(" ").append(value.getTblName());

@@ -37,4 +37,10 @@ public @interface TableInclude {
      */
     String dataType() default "";
 
+
+    /**
+     * 默认值
+     */
+    String defaultValue() default "";
+
 }

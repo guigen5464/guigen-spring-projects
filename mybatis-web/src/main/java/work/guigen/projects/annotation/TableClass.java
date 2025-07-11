@@ -14,4 +14,11 @@ public @interface TableClass {
      */
     boolean onlyExplicitlyIncluded() default false;
 
+    String tableName();
+
+    /**
+     * 默认为true。如果类上不存在注解的话，也是默认为true
+     */
+    boolean ifNotExists() default true;
+
 }

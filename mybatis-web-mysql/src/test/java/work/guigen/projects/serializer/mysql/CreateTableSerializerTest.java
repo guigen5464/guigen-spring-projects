@@ -24,7 +24,7 @@ public class CreateTableSerializerTest {
         CreateTable value = new CreateTable();
         value.setCreateDefinitions(List.of(definition));
         value.setTblName("test");
-        value.setIfNotExist(true);
+        value.setIfNotExists(true);
 
         System.out.println(value.serialize());
     }

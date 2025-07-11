@@ -26,7 +26,7 @@ public class CreateTableSqlRecognizer {
             createDefinitions.add(createDefinition);
         }
         // createTable
-        CreateTable createTable = new CreateTable();
+        CreateTable createTable = getCreateTable(clazz);
         createTable.setCreateDefinitions(createDefinitions);
         return createTable;
     }
@@ -62,6 +62,9 @@ public class CreateTableSqlRecognizer {
             if (StringUtils.isNotBlank(tableInclude.dataType())) {
                 columnDefinition.setDataType(tableInclude.dataType());
             }
+            if (StringUtils.isNotBlank(tableInclude.defaultValue())) {
+                columnDefinition.setDefaultValue(tableInclude.defaultValue());
+            }
         }
         return new CreateDefinition(column, columnDefinition);
     }
@@ -96,6 +99,30 @@ public class CreateTableSqlRecognizer {
             columnDefinition = new ColumnDefinition();
         }
         return columnDefinition;
+    }
+
+    public String getTableName(Class<?> clazz) {
+        TableClass tableClass = clazz.getAnnotation(TableClass.class);
+        if (tableClass != null && tableClass.tableName() != null) {
+            return tableClass.tableName();
+        }
+        // 如果为空，则默认使用蛇形命名法生成表明
+        return CaseUtils.camelToSnake(clazz.getSimpleName());
+    }
+
+    /**
+     * 获取默认的创建表格。
+     * <p>
+     * 设置了 表名 和 ifNotExists
+     */
+    public CreateTable getCreateTable(Class<?> clazz) {
+        CreateTable createTable = new CreateTable();
+        createTable.setTblName(getTableName(clazz));
+        // 注解为空，或者默认情况下都为true，除非手动指定为false
+        TableClass tableClass = clazz.getAnnotation(TableClass.class);
+        boolean ifNotExists = tableClass == null || tableClass.ifNotExists();
+        createTable.setIfNotExists(ifNotExists);
+        return createTable;
     }
 
 }
