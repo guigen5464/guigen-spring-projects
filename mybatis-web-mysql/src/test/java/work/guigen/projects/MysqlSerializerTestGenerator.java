@@ -7,7 +7,7 @@ import work.guigen.projects.generator.MysqlGeneratorConfiguration;
 
 public class MysqlSerializerTestGenerator {
     public static void main(String[] args) {
-        Class<?> clazz = CreateDefinition.class;
+        Class<?> clazz = CreateTable.class;
 
         GeneratorHelper.setGeneratorConfiguration(new MysqlGeneratorConfiguration());
         boolean createObjectByHelper = false;
