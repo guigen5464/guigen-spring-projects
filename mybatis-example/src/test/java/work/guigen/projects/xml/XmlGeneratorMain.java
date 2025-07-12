@@ -1,7 +1,7 @@
 package work.guigen.projects.xml;
 
 import work.guigen.projects.entity.ExampleAbc;
-import work.guigen.projects.xml.recognizer.mybatis.MybatisClassRecognizer;
+import work.guigen.projects.xml.recognizer.mybatis.XmlRecognizer;
 
 public class XmlGeneratorMain {
     /**
@@ -10,7 +10,7 @@ public class XmlGeneratorMain {
     public static void main(String[] args) {
         String module = "mybatis-example";
         // 需要添加
-        new MybatisClassRecognizer().createMapperFileByDefaultPath(ExampleAbc.class, module);
+        new XmlRecognizer().createMapperFileByDefaultPath(ExampleAbc.class, module);
     }
 
 }

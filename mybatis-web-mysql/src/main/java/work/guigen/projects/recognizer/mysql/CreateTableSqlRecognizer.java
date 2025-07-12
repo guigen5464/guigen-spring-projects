@@ -7,6 +7,7 @@ import work.guigen.projects.annotation.TableInclude;
 import work.guigen.projects.dtd.mysql.ColumnDefinition;
 import work.guigen.projects.dtd.mysql.CreateDefinition;
 import work.guigen.projects.dtd.mysql.CreateTable;
+import work.guigen.recognizer.Recognizer;
 import work.guigen.util.CaseUtils;
 
 import java.lang.reflect.Field;
@@ -15,7 +16,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
-public class CreateTableSqlRecognizer {
+public class CreateTableSqlRecognizer implements Recognizer<CreateTable> {
     public CreateTable recognize(Class<?> clazz) {
         List<Field> fields = recognizeTableFields(clazz);
         // createDefinitions
@@ -29,6 +30,13 @@ public class CreateTableSqlRecognizer {
         CreateTable createTable = getCreateTable(clazz);
         createTable.setCreateDefinitions(createDefinitions);
         return createTable;
+    }
+
+    @Override
+    public String getFilePath(Class<?> clazz, String module, String codeRoot) {
+        return getFilePathToCreate(clazz, module, codeRoot,
+                cl -> "sql-init",
+                cl -> CaseUtils.camelToSnake(clazz.getSimpleName()) + ".sql");
     }
 
     /**

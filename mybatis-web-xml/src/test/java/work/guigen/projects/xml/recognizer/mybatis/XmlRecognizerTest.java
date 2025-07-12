@@ -10,12 +10,14 @@ import work.guigen.projects.xml.helper.mybatis.ResultElemHelper;
 
 import java.util.List;
 
-public class MybatisClassRecognizerTest {
+public class XmlRecognizerTest {
     @Test
     public void testCreateMapperFile() {
+        Class<?> clazz = ExampleB.class;
         String relativeParentPath = "src\\test\\resources\\mapper";
-        String filePath = new MybatisClassRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
-        new MybatisClassRecognizer().createMapperFileByAbsolutePath(ExampleB.class, filePath);
+        String filePath = new XmlRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
+
+        new XmlRecognizer().createFile(clazz, filePath);
     }
 
     @Test

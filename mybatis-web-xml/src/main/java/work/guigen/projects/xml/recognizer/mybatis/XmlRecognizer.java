@@ -1,36 +1,13 @@
 package work.guigen.projects.xml.recognizer.mybatis;
 
 import org.apache.commons.lang3.StringUtils;
-import work.guigen.util.FileHelper;
 import work.guigen.projects.xml.dtd.XmlDocument;
 import work.guigen.projects.xml.helper.mybatis.MybatisXmlDocumentHelper;
+import work.guigen.recognizer.Recognizer;
 
 import java.io.File;
 
-public class MybatisClassRecognizer {
-
-    /**
-     * @param absoluteFilePath 文件绝对路径。 如 "D:\\test\abc\test-project\module1\src\main\resources\mapper\Abc.xml"
-     */
-    public void createMapperFileByAbsolutePath(Class<?> clazz, String absoluteFilePath) {
-        MybatisXmlDocumentHelper helper = new MybatisXmlDocumentHelper();
-        // 解析文件内容
-        XmlDocument xmlDocument = helper.recognize(clazz);
-        String content = xmlDocument.serialize();
-        // 如果文件不存在的话创建文件
-        new FileHelper().createNewFile(absoluteFilePath);
-        // 写入文件
-        new FileHelper().writeIntoFile(absoluteFilePath, content);
-    }
-
-    /**
-     * @param relativePath 文件相对于模块的相对路径。如 "module1\src\main\resources\mapper\Abc.xml"
-     */
-    public void createMapperFileByRelativePath(Class<?> clazz, String relativePath) {
-        File file = new File("");
-        String absoluteFilePath = file.getAbsolutePath() + "\\" + relativePath;
-        createMapperFileByAbsolutePath(clazz, absoluteFilePath);
-    }
+public class XmlRecognizer implements Recognizer<XmlDocument> {
 
     /**
      * 通过clazz在默认位置创建mapper文件
@@ -46,7 +23,7 @@ public class MybatisClassRecognizer {
             relativePath = defaultRelativePath;
         }
         String defaultMapperFilePath = getDefaultMapperFilePath(clazz, relativePath);
-        createMapperFileByAbsolutePath(clazz, defaultMapperFilePath);
+        createFile(clazz, defaultMapperFilePath);
     }
 
     /**
@@ -66,6 +43,18 @@ public class MybatisClassRecognizer {
      */
     public String getDefaultMapperFileName(Class<?> clazz) {
         return clazz.getSimpleName() + ".xml";
+    }
+
+    @Override
+    public XmlDocument recognize(Class<?> clazz) {
+        return new MybatisXmlDocumentHelper().recognize(clazz);
+    }
+
+    @Override
+    public String getFilePath(Class<?> clazz, String module, String codeRoot) {
+        return getFilePathToCreate(clazz, module, codeRoot,
+                cl -> "mapper",
+                cl -> cl.getSimpleName() + ".xml");
     }
 
 }
