@@ -20,12 +20,7 @@
     <dependencies>
         <dependency>
             <groupId>work.guigen.projects</groupId>
-            <artifactId>mybatis-web-xml</artifactId>
-            <version>1.0.1</version>
-        </dependency>
-        <dependency>
-            <groupId>work.guigen.projects</groupId>
-            <artifactId>mybatis-web-java-simple</artifactId>
+            <artifactId>mybatis-web-integration</artifactId>
             <version>1.0.1</version>
         </dependency>
 

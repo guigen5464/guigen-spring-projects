@@ -1,11 +1,13 @@
 package work.guigen.projects.mybatis;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import work.guigen.projects.java.recognizer.mybatis.WebClassRecognizer;
 import work.guigen.projects.recognizer.mysql.CreateTableSqlRecognizer;
 import work.guigen.projects.xml.recognizer.mybatis.XmlRecognizer;
 
+@NoArgsConstructor
 public class MybatisFileCreator {
     @Getter
     @Setter
@@ -18,7 +20,7 @@ public class MybatisFileCreator {
     private String mapperRoot = "src\\main\\resources\\mapper";
     @Getter
     @Setter
-    private String sqlRoot = "src\\main\\resources\\sql-init";
+    private String sqlRoot = "src\\main\\resources\\sql";
     @Getter
     @Setter
     private WebClassRecognizer webClassRecognizer = new WebClassRecognizer();
@@ -28,6 +30,10 @@ public class MybatisFileCreator {
     @Getter
     @Setter
     private CreateTableSqlRecognizer createTableSqlRecognizer = new CreateTableSqlRecognizer();
+
+    public MybatisFileCreator(String module) {
+        this.module = module;
+    }
 
     public void createAllWebFiles(Class<?> clazz) {
         createInitMysql(clazz);
