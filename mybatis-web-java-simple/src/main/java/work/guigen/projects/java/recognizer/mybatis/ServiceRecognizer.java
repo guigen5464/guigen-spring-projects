@@ -24,7 +24,7 @@ public class ServiceRecognizer extends JavaClassRecognizer {
             package ${servicePackageName};
 
             import work.guigen.projects.service.BaseService;
-            import ${entityPackageName}.{entitySimpleName};
+            import ${entityPackageName}.${entitySimpleName};
 
             /**
              * ${comment}

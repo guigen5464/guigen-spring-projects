@@ -25,7 +25,7 @@ public class DaoRecognizer extends JavaClassRecognizer {
                         
             import org.apache.ibatis.annotations.Mapper;
             import work.guigen.projects.dao.BaseDao;
-            import ${entityPackageName}.{entitySimpleName};
+            import ${entityPackageName}.${entitySimpleName};
                         
             /**
              * ${comment}
