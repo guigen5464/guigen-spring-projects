@@ -35,7 +35,7 @@ public class CreateTableSqlRecognizer implements Recognizer<CreateTable> {
     @Override
     public String getFilePath(Class<?> clazz, String module, String codeRoot) {
         return getFilePathToCreate(clazz, module, codeRoot,
-                cl -> "sql-init",
+                cl -> null,
                 cl -> CaseUtils.camelToSnake(clazz.getSimpleName()) + ".sql");
     }
 

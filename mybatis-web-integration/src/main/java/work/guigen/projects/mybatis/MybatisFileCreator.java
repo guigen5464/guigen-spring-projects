@@ -1,0 +1,54 @@
+package work.guigen.projects.mybatis;
+
+import lombok.Getter;
+import lombok.Setter;
+import work.guigen.projects.java.recognizer.mybatis.WebClassRecognizer;
+import work.guigen.projects.recognizer.mysql.CreateTableSqlRecognizer;
+import work.guigen.projects.xml.recognizer.mybatis.XmlRecognizer;
+
+public class MybatisFileCreator {
+    @Getter
+    @Setter
+    private String module;
+    @Getter
+    @Setter
+    private String codeRoot = "src\\main\\java";
+    @Getter
+    @Setter
+    private String mapperRoot = "src\\main\\resources\\mapper";
+    @Getter
+    @Setter
+    private String sqlRoot = "src\\main\\resources\\sql-init";
+    @Getter
+    @Setter
+    private WebClassRecognizer webClassRecognizer = new WebClassRecognizer();
+    @Getter
+    @Setter
+    private XmlRecognizer xmlRecognizer = new XmlRecognizer();
+    @Getter
+    @Setter
+    private CreateTableSqlRecognizer createTableSqlRecognizer = new CreateTableSqlRecognizer();
+
+    public void createAllWebFiles(Class<?> clazz) {
+        createInitMysql(clazz);
+        createMybatisMapperFile(clazz);
+        createJavaWebFile(clazz);
+    }
+
+    /**
+     * 创建java web相关的class。包括dao，service，serviceImpl，controller等
+     */
+    public void createJavaWebFile(Class<?> clazz) {
+        webClassRecognizer.createWebFiles(clazz, module, codeRoot);
+    }
+
+    public void createMybatisMapperFile(Class<?> clazz) {
+        xmlRecognizer.createFile(clazz, module, mapperRoot);
+    }
+
+    public void createInitMysql(Class<?> clazz) {
+        createTableSqlRecognizer.createFile(clazz, module, sqlRoot);
+    }
+
+
+}

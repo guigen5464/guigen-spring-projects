@@ -16,7 +16,7 @@
         <module>mybatis-web-mysql</module>
         <module>mybatis-web-java</module>
         <module>mybatis-web-java-simple</module>
-        <module>mybatis-web-java-simple-example</module>
+        <module>mybatis-web-integration</module>
     </modules>
 
     <properties>
