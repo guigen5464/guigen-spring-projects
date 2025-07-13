@@ -1,13 +1,14 @@
 package work.guigen.projects.mybatis;
 
-import work.guigen.projects.mybatis.demo.Demo;
+import work.guigen.projects.mybatis.demo.entity.Demo;
 
 public class MybatisFileCreatorMain {
 
     public static void main(String[] args) {
-        Class<?> clazz = Demo.class;
-
         MybatisFileCreator creator = new MybatisFileCreator();
+        Class<?> clazz = Demo.class;
+        creator.setModule("mybatis-web-integration");
+
         creator.setCodeRoot("src\\test\\java");
         creator.setMapperRoot("src\\test\\resources\\mapper");
         creator.setSqlRoot("src\\test\\resources\\sql-init");

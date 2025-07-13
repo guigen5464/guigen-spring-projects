@@ -1,4 +1,4 @@
-package work.guigen.projects.mybatis.demo;
+package work.guigen.projects.mybatis.demo.entity;
 
 import lombok.Data;
 
