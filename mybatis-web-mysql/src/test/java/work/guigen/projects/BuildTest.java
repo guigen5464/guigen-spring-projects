@@ -1,4 +1,4 @@
-package work.guigen.projects.entity;
+package work.guigen.projects;
 
 import org.junit.jupiter.api.Test;
 
