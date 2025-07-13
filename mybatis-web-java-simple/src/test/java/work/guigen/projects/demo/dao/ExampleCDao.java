@@ -5,7 +5,7 @@ import work.guigen.projects.dao.BaseDao;
 import work.guigen.projects.demo.entity.ExampleC;
 
 /**
- * ExampleC
+ * 
  */
 @Mapper
 public interface ExampleCDao extends BaseDao<ExampleC> {

@@ -1,48 +1,37 @@
 package work.guigen.projects.java.recognizer.mybatis;
 
-import org.apache.commons.text.StringSubstitutor;
-import work.guigen.io.StringSerializableContainer;
-import work.guigen.recognizer.Recognizer;
-import work.guigen.util.PackageHelper;
+import lombok.Getter;
+import lombok.Setter;
+import work.guigen.recognizer.JavaClassRecognizer;
 
-import java.util.Map;
+import java.util.function.Function;
 
-public class DaoRecognizer implements Recognizer<StringSerializableContainer> {
+public class DaoRecognizer extends JavaClassRecognizer {
 
     @Override
-    public StringSerializableContainer recognize(Class<?> clazz) {
-        String packageName = packageHelper().getFullDaoPackage(clazz);
-        String clazzName = clazz.getName();
-        String clazzSimpleName = clazz.getSimpleName();
-        String daoSimpleName = new PackageHelper().getDaoName(clazz);
-        return new StringSerializableContainer(
-                new StringSubstitutor(Map.of(
-                        "packageName", packageName,
-                        "clazzName", clazzName,
-                        "clazzSimpleName", clazzSimpleName,
-                        "daoSimpleName", daoSimpleName
-                )).replace(template));
+    public Function<Class<?>, String> getNewPackageName() {
+        return cl -> packageHelper().getDaoPackageName(cl);
     }
 
     @Override
-    public String getFilePath(Class<?> clazz, String module, String codeRoot) {
-        return getFilePathToCreate(clazz, module, codeRoot,
-                cl -> packageHelper().getFullDaoPackage(cl).replaceAll("\\.", "\\\\"),
-                cl -> packageHelper().getDaoName(cl) + ".java");
+    public Function<Class<?>, String> getNewClassSimpleName() {
+        return cl -> packageHelper().getDaoSimpleName(cl);
     }
 
+    @Getter
+    @Setter
     public String template = """
-            package ${packageName};
+            package ${daoPackageName};
                         
             import org.apache.ibatis.annotations.Mapper;
             import work.guigen.projects.dao.BaseDao;
-            import ${clazzName};
+            import ${entityPackageName}.{entitySimpleName};
                         
             /**
-             * ${clazzSimpleName}
+             * ${comment}
              */
             @Mapper
-            public interface ${daoSimpleName} extends BaseDao<${clazzSimpleName}> {
+            public interface ${daoSimpleName} extends BaseDao<${entitySimpleName}> {
                         
             }
             """;
