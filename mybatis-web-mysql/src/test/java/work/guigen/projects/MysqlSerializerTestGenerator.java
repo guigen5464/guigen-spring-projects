@@ -11,7 +11,9 @@ public class MysqlSerializerTestGenerator {
 
         GeneratorHelper.setGeneratorConfiguration(new MysqlGeneratorConfiguration());
         boolean createObjectByHelper = false;
-        new SerializerTestGenerator("dtd").generateClass(clazz, createObjectByHelper);
+        // fixme
+//        new SerializerTestGenerator("dtd").generateClass(clazz, createObjectByHelper);
+        new SerializerTestGenerator().generateClass(clazz, createObjectByHelper);
     }
 
 }

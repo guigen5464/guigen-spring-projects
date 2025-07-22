@@ -6,7 +6,9 @@ import work.guigen.projects.xml.generator.HelperGenerator;
 public class HelperGeneratorMain {
     public static void main(String[] args) {
         Class<?> clazz = IdElem.class;
-        new HelperGenerator().generateClass(clazz);
+        HelperGenerator helperGenerator = new HelperGenerator();
+        helperGenerator.getPackageHelper().setEntityPackageSection("dtd");
+        helperGenerator.createFile(clazz, "mybatis-web-xml", "src\\main\\java");
     }
 
 }

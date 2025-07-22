@@ -10,12 +10,12 @@ public class ServiceRecognizer extends JavaClassRecognizer {
 
     @Override
     public Function<Class<?>, String> getNewPackageName() {
-        return cl -> packageHelper().getServicePackageName(cl);
+        return cl -> getPackageHelper().getServicePackageName(cl);
     }
 
     @Override
     public Function<Class<?>, String> getNewClassSimpleName() {
-        return cl -> packageHelper().getServiceSimpleName(cl);
+        return cl -> getPackageHelper().getServiceSimpleName(cl);
     }
 
     @Getter

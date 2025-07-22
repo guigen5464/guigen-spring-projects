@@ -1,13 +1,13 @@
 package work.guigen.projects.xml.generator;
 
-import org.apache.commons.text.StringSubstitutor;
+import lombok.Getter;
+import lombok.Setter;
 import work.guigen.annotation.Unstable;
-import work.guigen.io.code.GeneratorHelper;
-import work.guigen.io.code.XmlGeneratorConfiguration;
-import work.guigen.util.FileHelper;
+import work.guigen.recognizer.JavaClassRecognizer;
 import work.guigen.util.PackageHelper;
 
 import java.util.Map;
+import java.util.function.Function;
 
 /**
  * 生成序列化类对应的代码
@@ -15,45 +15,47 @@ import java.util.Map;
  * NOTE: 这个类主要用于方便生成代码。代码容易变动
  */
 @Unstable
-public class HelperGenerator {
+public class HelperGenerator extends JavaClassRecognizer {
+    @Getter
+    @Setter
+    private PackageHelper packageHelper = new PackageHelper();
 
-    public void generateClass(Class<?> clazz) {
-        String clazzSimpleName = clazz.getSimpleName();
-        String clazzPackageName = clazz.getPackageName();
-        String helperSimpleName = clazzSimpleName + "Helper";
-        String helperPackageName = new PackageHelper().getHelperPackage(clazz, "dtd");
+    @Override
+    public Function<Class<?>, String> getNewPackageName() {
+        return cl -> getPackageHelper().getHelperPackageName(cl);
+    }
 
-        Map<String, String> valueMap = Map.of(
-                "clazzSimpleName", clazzSimpleName,
-                "clazzPackageName", clazzPackageName,
+    @Override
+    public Function<Class<?>, String> getNewClassSimpleName() {
+        return cl -> cl.getSimpleName() + "Helper";
+    }
+
+    @Override
+    public Map<String, String> appendValueMap(Class<?> clazz) {
+        String helperSimpleName = getNewClassSimpleName().apply(clazz);
+        String helperPackageName = getNewPackageName().apply(clazz);
+        return Map.of(
                 "helperSimpleName", helperSimpleName,
                 "helperPackageName", helperPackageName
         );
-        String fileCode = new StringSubstitutor(valueMap).replace(templateCode);
-        // 打印要生成的文件的代码
-//        System.out.println(fileCode);
-
-
-        GeneratorHelper.setGeneratorConfiguration(new XmlGeneratorConfiguration());
-        String fileName = new GeneratorHelper().getFileName(helperPackageName, helperSimpleName, true);
-
-        System.out.println(fileName);
-        new FileHelper().createNewFile(fileName);
-        new FileHelper().writeIntoFile(fileName, fileCode);
     }
 
-    public String templateCode = """
+    @Getter
+    @Setter
+    public String template = """
             package ${helperPackageName};
               
-            import ${clazzPackageName}.${clazzSimpleName};
+            import ${entityPackageName}.${entitySimpleName};
               
             public class ${helperSimpleName} {
-                public ${clazzSimpleName} createDefault() {
-                    ${clazzSimpleName} value = new ${clazzSimpleName}();
+                public ${entitySimpleName} createDefault() {
+                    ${entitySimpleName} value = new ${entitySimpleName}();
 
                     return value;
                 }
               
             }
             """;
+
+
 }

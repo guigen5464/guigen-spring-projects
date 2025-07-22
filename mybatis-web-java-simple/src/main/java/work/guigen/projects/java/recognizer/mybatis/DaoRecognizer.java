@@ -10,12 +10,12 @@ public class DaoRecognizer extends JavaClassRecognizer {
 
     @Override
     public Function<Class<?>, String> getNewPackageName() {
-        return cl -> packageHelper().getDaoPackageName(cl);
+        return cl -> getPackageHelper().getDaoPackageName(cl);
     }
 
     @Override
     public Function<Class<?>, String> getNewClassSimpleName() {
-        return cl -> packageHelper().getDaoSimpleName(cl);
+        return cl -> getPackageHelper().getDaoSimpleName(cl);
     }
 
     @Getter

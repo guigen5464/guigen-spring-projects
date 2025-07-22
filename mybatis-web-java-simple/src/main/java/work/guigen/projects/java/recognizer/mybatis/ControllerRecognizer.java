@@ -12,12 +12,12 @@ public class ControllerRecognizer extends JavaClassRecognizer {
 
     @Override
     public Function<Class<?>, String> getNewPackageName() {
-        return cl -> packageHelper().getControllerPackageName(cl);
+        return cl -> getPackageHelper().getControllerPackageName(cl);
     }
 
     @Override
     public Function<Class<?>, String> getNewClassSimpleName() {
-        return cl -> packageHelper().getControllerSimpleName(cl);
+        return cl -> getPackageHelper().getControllerSimpleName(cl);
     }
 
     @Override

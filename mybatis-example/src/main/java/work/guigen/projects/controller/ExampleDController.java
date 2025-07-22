@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RestController;
 import work.guigen.projects.entity.ExampleD;
 import work.guigen.projects.service.ExampleDService;
 
-
 import java.util.List;
+import java.util.Map;
 
 @RestController
 public class ExampleDController {
@@ -21,8 +21,8 @@ public class ExampleDController {
      * 示例列表
      */
     @GetMapping("/api/example_d")
-    public List<ExampleD> find(ExampleD e) {
-        return service.find(e);
+    public Map<Object, Object> find(ExampleD e) {
+        return Map.of("a", service.find(e));
     }
 
     /**
