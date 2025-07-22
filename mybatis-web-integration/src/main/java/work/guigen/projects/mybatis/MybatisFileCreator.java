@@ -20,7 +20,7 @@ public class MybatisFileCreator {
     private String mapperRoot = "src\\main\\resources\\mapper";
     @Getter
     @Setter
-    private String sqlRoot = "src\\main\\resources\\sql";
+    private String sqlRoot = "src\\test\\resources\\sql-init";
     @Getter
     @Setter
     private WebClassRecognizer webClassRecognizer = new WebClassRecognizer();
