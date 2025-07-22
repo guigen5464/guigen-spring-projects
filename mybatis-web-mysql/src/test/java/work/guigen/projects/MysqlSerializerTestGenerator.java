@@ -1,19 +1,15 @@
 package work.guigen.projects;
 
-import work.guigen.io.code.GeneratorHelper;
 import work.guigen.io.code.SerializerTestGenerator;
-import work.guigen.projects.dtd.mysql.*;
-import work.guigen.projects.generator.MysqlGeneratorConfiguration;
+import work.guigen.projects.dtd.mysql.CreateTable;
 
 public class MysqlSerializerTestGenerator {
     public static void main(String[] args) {
         Class<?> clazz = CreateTable.class;
+        SerializerTestGenerator serializerTestGenerator = new SerializerTestGenerator();
+        serializerTestGenerator.getPackageHelper().setEntityPackageSection("dtd");
 
-        GeneratorHelper.setGeneratorConfiguration(new MysqlGeneratorConfiguration());
-        boolean createObjectByHelper = false;
-        // fixme
-//        new SerializerTestGenerator("dtd").generateClass(clazz, createObjectByHelper);
-        new SerializerTestGenerator().generateClass(clazz, createObjectByHelper);
+        serializerTestGenerator.createFile(clazz, "mybatis-web-mysql", "src\\test\\java");
     }
 
 }
