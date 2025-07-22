@@ -16,6 +16,10 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * 后续可能会添加其他的，比如创建数据等等，
+ * 这个类有可能还会产生结构上的变动
+ */
 public class CreateTableSqlRecognizer implements Recognizer<CreateTable> {
     public CreateTable recognize(Class<?> clazz) {
         List<Field> fields = recognizeTableFields(clazz);
@@ -36,7 +40,11 @@ public class CreateTableSqlRecognizer implements Recognizer<CreateTable> {
     public String getFilePath(Class<?> clazz, String module, String codeRoot) {
         return getFilePathToCreate(clazz, module, codeRoot,
                 cl -> null,
-                cl -> CaseUtils.camelToSnake(clazz.getSimpleName()) + ".sql");
+                cl -> getCreateSqlFileShortName(cl) + ".sql");
+    }
+
+    public String getCreateSqlFileShortName(Class<?> clazz) {
+        return CaseUtils.camelToSnake(clazz.getSimpleName());
     }
 
     /**
