@@ -53,7 +53,7 @@ public class XmlRecognizer implements Recognizer<XmlDocument> {
     @Override
     public String getFilePath(Class<?> clazz, String module, String codeRoot) {
         return getFilePathToCreate(clazz, module, codeRoot,
-                cl -> "mapper",
+                cl -> null,
                 cl -> cl.getSimpleName() + ".xml");
     }
 

@@ -11,13 +11,13 @@ import work.guigen.projects.xml.helper.mybatis.ResultElemHelper;
 import java.util.List;
 
 public class XmlRecognizerTest {
-    @Test
-    public void testCreateMapperFile() {
+    public static void main(String[] args) {
         Class<?> clazz = ExampleB.class;
         String relativeParentPath = "src\\test\\resources\\mapper";
         String filePath = new XmlRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
 
-        new XmlRecognizer().createFile(clazz, filePath);
+//        new XmlRecognizer().createFile(clazz, filePath);
+        new XmlRecognizer().createFile(clazz, "mybatis-web-xml", relativeParentPath);
     }
 
     @Test
