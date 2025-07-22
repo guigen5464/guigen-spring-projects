@@ -24,11 +24,20 @@ public class InitSqlRecognizer {
     @Getter
     @Setter
     private ExecuteCmdRecognizer executeCmdRecognizer = new ExecuteCmdRecognizer();
+    /**
+     * 自动同步配置
+     * 子组件同一个配置一般来说不应该和父组件同一个配置不同。还是取消了这个配置。
+     */
+//    @Getter
+//    @Setter
+//    private Boolean autoSyncProperties = true;
 
     public void createInitSql(Class<?> clazz) {
         createTableSqlRecognizer.createFile(clazz, module, createTablePath);
         if (BooleanUtils.isTrue(initSqlProperties.getCreateExecuteCmd())) {
-            executeCmdRecognizer.setInitSqlProperties(initSqlProperties);
+//            if (autoSyncProperties) {
+                executeCmdRecognizer.setInitSqlProperties(initSqlProperties);
+//            }
             executeCmdRecognizer.createFile(clazz, module, executeCreateTablePath);
         }
     }

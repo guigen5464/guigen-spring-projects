@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import work.guigen.projects.java.recognizer.mybatis.WebClassRecognizer;
-import work.guigen.projects.recognizer.mysql.CreateTableSqlRecognizer;
+import work.guigen.projects.recognizer.mysql.InitSqlRecognizer;
 import work.guigen.projects.xml.recognizer.mybatis.XmlRecognizer;
 
 @NoArgsConstructor
@@ -29,7 +29,7 @@ public class MybatisFileCreator {
     private XmlRecognizer xmlRecognizer = new XmlRecognizer();
     @Getter
     @Setter
-    private CreateTableSqlRecognizer createTableSqlRecognizer = new CreateTableSqlRecognizer();
+    private InitSqlRecognizer initSqlRecognizer = new InitSqlRecognizer();
 
     public MybatisFileCreator(String module) {
         this.module = module;
@@ -53,7 +53,10 @@ public class MybatisFileCreator {
     }
 
     public void createInitMysql(Class<?> clazz) {
-        createTableSqlRecognizer.createFile(clazz, module, sqlRoot);
+        initSqlRecognizer.setModule(module);
+        initSqlRecognizer.setCreateTablePath(sqlRoot);
+        initSqlRecognizer.setExecuteCreateTablePath(sqlRoot);
+        initSqlRecognizer.createInitSql(clazz);
     }
 
 
