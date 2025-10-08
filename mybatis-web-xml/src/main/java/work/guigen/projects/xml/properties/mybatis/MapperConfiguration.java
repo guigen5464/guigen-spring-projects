@@ -16,4 +16,8 @@ public class MapperConfiguration {
         return new InsertSqlProperties();
     }
 
+    public UpdateSqlProperties updateSqlProperties() {
+        return new UpdateSqlProperties();
+    }
+
 }

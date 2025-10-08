@@ -34,4 +34,16 @@
 		values (#{e.id}, #{e.createTime}, #{e.updateTime})
 	</insert>
 
+	<update id="update">
+		update jenkins_folder
+		<set>
+			<if test="e.name!=null">
+				name = #{e.name}
+			</if>
+			<where>
+				id = #{e.id}
+			</where>
+		</set>
+	</update>
+
 </mapper>
