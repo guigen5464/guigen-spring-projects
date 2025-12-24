@@ -29,7 +29,7 @@ public class SqlElem extends Element {
         makeSureNotNullContent();
         List<ContentElement> contentElements = getContentElements();
         if (!contentElements.isEmpty()) {
-            DepthAware depthAware = contentElements.getFirst().getValue();
+            DepthAware depthAware = contentElements.get(0).getValue();
             if (depthAware instanceof CharData bean) {
                 return bean.getValue();
             }
