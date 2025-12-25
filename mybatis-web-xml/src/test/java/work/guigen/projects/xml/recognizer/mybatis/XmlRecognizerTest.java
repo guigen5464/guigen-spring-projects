@@ -2,6 +2,7 @@ package work.guigen.projects.xml.recognizer.mybatis;
 
 import org.junit.jupiter.api.Test;
 import work.guigen.projects.entity.ExampleB;
+import work.guigen.projects.entity.Person;
 import work.guigen.projects.xml.dtd.mybatis.IdElem;
 import work.guigen.projects.xml.dtd.mybatis.ResultElem;
 import work.guigen.projects.xml.helper.ElementHelper;
@@ -12,7 +13,7 @@ import java.util.List;
 
 public class XmlRecognizerTest {
     public static void main(String[] args) {
-        Class<?> clazz = ExampleB.class;
+        Class<?> clazz = Person.class;
         String relativeParentPath = "src\\test\\resources\\mapper";
         String filePath = new XmlRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
 

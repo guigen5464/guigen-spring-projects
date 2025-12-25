@@ -4,6 +4,10 @@
 
 根据class生成mybatis mapper文件
 
+## 功能测试类
+
+[XmlRecognizerTest.java](src%2Ftest%2Fjava%2Fwork%2Fguigen%2Fprojects%2Fxml%2Frecognizer%2Fmybatis%2FXmlRecognizerTest.java)
+
 ## 参考
 
 + xml文件结构（包括dtd）
