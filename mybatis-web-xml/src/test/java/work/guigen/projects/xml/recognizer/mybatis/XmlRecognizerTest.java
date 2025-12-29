@@ -13,7 +13,7 @@ import java.util.List;
 
 public class XmlRecognizerTest {
     public static void main(String[] args) {
-        Class<?> clazz = Person.class;
+        Class<?> clazz = ExampleB.class;
         String relativeParentPath = "src\\test\\resources\\mapper";
         String filePath = new XmlRecognizer().getDefaultMapperFilePath(ExampleB.class, relativeParentPath);
 
