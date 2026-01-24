@@ -10,7 +10,7 @@ import work.guigen.projects.xml.serializer.DocTypeDeclSerializer;
  * xml定义
  * 示例（在视图模式下看不出来，先不改了，可以直接看源代码）
  * <pre>
- * <!DOCTYPE mapper
+ * &lt;!DOCTYPE mapper
  *         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
  *         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
  * </pre>

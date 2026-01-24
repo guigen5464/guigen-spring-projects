@@ -6,7 +6,7 @@ import work.guigen.io.Serializer;
 import work.guigen.projects.xml.serializer.ContentElementSerializer;
 
 /**
- *
+ * ContentElement
  */
 @Data
 @NoArgsConstructor

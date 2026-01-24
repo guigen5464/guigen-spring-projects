@@ -6,7 +6,7 @@
 
     <groupId>work.guigen.projects</groupId>
     <artifactId>guigen-spring-projects</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>pom</packaging>
     <modules>
         <module>mybatis-web</module>
@@ -23,7 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <guigen.projects.version>2.1.9</guigen.projects.version>
+        <guigen.projects.version>2.2.1</guigen.projects.version>
     </properties>
 
     <dependencies>
@@ -60,13 +60,116 @@
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/org.mybatis.generator/mybatis-generator-core -->
-        <dependency>
-            <groupId>org.mybatis.generator</groupId>
-            <artifactId>mybatis-generator-core</artifactId>
-            <version>1.4.2</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.mybatis.generator</groupId>-->
+<!--            <artifactId>mybatis-generator-core</artifactId>-->
+<!--            <version>1.4.2</version>-->
+<!--        </dependency>-->
 
     </dependencies>
+
+    <build>
+        <!-- To use the plugin goals in your POM or parent POM -->
+        <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-deploy-plugin -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <!-- !!!!!!!!! 需要发布的子模块都需要手动配置成false                   -->
+                    <!-- 和后面的central-publishing-maven-plugin一样                   -->
+                    <!-- 父模块不发布的话，子模块好像需要手动配置 project url, license, scm, developer等信息                   -->
+                    <skip>false</skip>
+                    <!--                    <skip>true</skip>-->
+                </configuration>
+            </plugin>
+            <!--  ！！！注意安全问题。          -->
+            <!--  上传源码不是必要的,特别是在公司,发布的时候因为安全问题不应该上传源码          -->
+            <!--  上传源码          -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.4.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- 上传javadoc jar包           -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.8</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                        <configuration>
+                            <!--                            <keyname>秘钥ID（可选）</keyname>-->
+                            <passphraseServerId>gpg-server</passphraseServerId>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-dependency-plugin -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>3.6.1</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>deploy-central</id>
+            <build>
+                <plugins>
+                    <!--            https://central.sonatype.org/publish/publish-portal-maven/#automatic-publishing-->
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.9.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>maven-central-repo</publishingServerId>
+                            <!-- 发布到maven-central后会自动发布，要不然需要手动到中央仓库点发布                   -->
+                            <!-- 目前还是改成手动发布，要不然有点小报错也会自动发布上去                   -->
+                            <autoPublish>true</autoPublish>
+                            <!--                    <autoPublish>false</autoPublish>-->
+                            <!--                    <centralSnapshotsUrl>https://central.sonatype.com/repository/maven-snapshots/</centralSnapshotsUrl>-->
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
     <dependencyManagement>
         <dependencies>
@@ -80,6 +183,22 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <distributionManagement>
+        <!--   https://maven.apache.org/pom.html#Repository     -->
+        <repository>
+            <uniqueVersion>false</uniqueVersion>
+            <id>nexus-release</id>
+            <name>Nexus Releases</name>
+            <url>http://nexus.guigen.work/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <uniqueVersion>true</uniqueVersion>
+            <id>nexus-snapshot</id>
+            <name>Nexus Snapshots</name>
+            <url>http://nexus.guigen.work/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
 
     <repositories>
         <repository>

@@ -6,7 +6,7 @@
     <parent>
         <groupId>work.guigen.projects</groupId>
         <artifactId>guigen-spring-projects</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
     </parent>
 
     <artifactId>mybatis-web-integration</artifactId>
@@ -21,17 +21,17 @@
         <dependency>
             <groupId>work.guigen.projects</groupId>
             <artifactId>mybatis-web-java-simple</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
         </dependency>
         <dependency>
             <groupId>work.guigen.projects</groupId>
             <artifactId>mybatis-web-mysql</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
         </dependency>
         <dependency>
             <groupId>work.guigen.projects</groupId>
             <artifactId>mybatis-web-xml</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
         </dependency>
     </dependencies>
 

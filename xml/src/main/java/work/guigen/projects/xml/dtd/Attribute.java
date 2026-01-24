@@ -7,7 +7,7 @@ import work.guigen.io.Serializer;
 import work.guigen.projects.xml.serializer.AttributeSerializer;
 
 /**
- *
+ * Attribute
  */
 @Getter
 @Setter

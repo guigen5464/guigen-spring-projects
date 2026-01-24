@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 // import work.guigen.projects.xml.serializer.IntSubsetSerializer;
 
 /**
- *
+ * IntSubset
  */
 @Data
 @NoArgsConstructor

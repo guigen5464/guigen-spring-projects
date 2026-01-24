@@ -9,8 +9,8 @@ import work.guigen.projects.xml.serializer.PrologSerializer;
 /**
  * 序言，开场白。 是xml文件开头的一部分。如
  * <pre>
- *      <?xml version="1.0" encoding="UTF-8" ?>
- *      <!DOCTYPE mapper
+ *      &lt;?xml version="1.0" encoding="UTF-8" ?>
+ *      &lt;!DOCTYPE mapper
  *         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
  *         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
  * </pre>

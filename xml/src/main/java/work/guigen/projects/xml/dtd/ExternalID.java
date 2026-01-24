@@ -7,7 +7,7 @@ import work.guigen.projects.xml.enumeration.ExternalIDType;
 import work.guigen.projects.xml.serializer.ExternalIDSerializer;
 
 /**
- *
+ * ExternalID
  */
 @Data
 @NoArgsConstructor
