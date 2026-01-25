@@ -11,6 +11,10 @@ Spring Boot Web archetype example
 + xstream
   + 生成xml代码
     + https://x-stream.github.io/alias-tutorial.html
++ Maven中央仓库
+  + https://central.sonatype.com/publishing/namespaces
++ mvn repository
+  + https://mvnrepository.com/artifact/work.guigen.projects
 
 ## 项目结构
 

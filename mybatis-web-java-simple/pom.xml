@@ -11,6 +11,9 @@
 
     <artifactId>mybatis-web-java-simple</artifactId>
 
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>生成spring mvc相关代码</description>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>

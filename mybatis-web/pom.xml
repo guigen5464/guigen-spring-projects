@@ -11,6 +11,9 @@
 
     <artifactId>mybatis-web</artifactId>
 
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>mybatis基础依赖项目</description>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>

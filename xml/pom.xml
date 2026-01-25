@@ -11,6 +11,9 @@
 
     <artifactId>xml</artifactId>
 
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>根据java类生成xml</description>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>

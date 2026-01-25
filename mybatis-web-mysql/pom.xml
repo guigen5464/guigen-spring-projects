@@ -11,6 +11,9 @@
 
     <artifactId>mybatis-web-mysql</artifactId>
 
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>生成sql初始代码</description>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>

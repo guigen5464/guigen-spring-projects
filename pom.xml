@@ -19,6 +19,34 @@
         <module>mybatis-web-integration</module>
     </modules>
 
+    <!--    <name>Maven deploy example application</name>-->
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>Guigen Spring Projects</description>
+    <url>https://www.guigen.work/</url>
+
+    <licenses>
+        <license>
+            <name>The Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>guigen5464</name>
+            <email>guigen5464@outlook.com</email>
+            <organization>Guigen</organization>
+            <organizationUrl>https://www.guigen.work</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://gitee.com/guigen-projects/guigen-spring-projects.git</connection>
+        <developerConnection>scm:git:https://gitee.com/guigen-projects/guigen-spring-projects.git</developerConnection>
+        <url>https://gitee.com/guigen-projects/guigen-spring-projects</url>
+        <tag>master</tag>
+    </scm>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>17</maven.compiler.source>

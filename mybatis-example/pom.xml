@@ -11,6 +11,9 @@
 
     <artifactId>mybatis-example</artifactId>
 
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>示例项目</description>
+
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
