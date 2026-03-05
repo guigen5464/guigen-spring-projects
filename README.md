@@ -16,6 +16,10 @@ Spring Boot Web archetype example
 + mvn repository
   + https://mvnrepository.com/artifact/work.guigen.projects
 
+## 使用方式
+
+[使用方式](USAGE.md)
+
 ## 项目结构
 
 + mybatis-example: 使用其他几个模块的示例模块
